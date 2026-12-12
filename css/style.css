@@ -2918,8 +2918,9 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
 .pagina-desafio-elemental .imagen-reaccion img {
   display: block;
   width: 100%;
-  max-height: 8rem;
-  object-fit: cover;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
   border-radius: 0.35rem;
 }
 
@@ -2938,9 +2939,6 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
   .pagina-desafio-elemental .imagen-reaccion img {
     width: min(100%, 24rem);
     max-width: 100%;
-    max-height: none;
-    height: auto;
-    object-fit: contain;
   }
 }
 
