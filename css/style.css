@@ -1210,3 +1210,363 @@ body > footer nav a:hover {
     align-items: flex-start;
   }
 }
+
+/* Inicio como panel de orientacion, con accesos y recorrido visual */
+.pagina-inicio > section.accesos-inicio,
+.pagina-inicio > section.ruta-inicio {
+  padding: clamp(1.2rem, 3vw, 2rem);
+  background: rgba(238, 246, 253, 0.88);
+  border-color: rgba(203, 220, 237, 0.9);
+}
+
+.pagina-inicio > section.accesos-inicio > h2,
+.pagina-inicio > section.ruta-inicio > h2 {
+  margin-top: 0;
+  color: #173452;
+}
+
+.pagina-inicio > section.accesos-inicio > article {
+  position: relative;
+  min-height: 13rem;
+  padding: 1.25rem;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.98), rgba(224, 239, 252, 0.94));
+  border: 1px solid #c3d8eb;
+  border-top: 3px solid #cba75a;
+  border-radius: 0.35rem 0.85rem 0.85rem 0.85rem;
+  box-shadow: 0 0.45rem 1.2rem rgba(23, 52, 82, 0.08);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.pagina-inicio > section.accesos-inicio > article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.8rem 1.5rem rgba(23, 52, 82, 0.15);
+}
+
+.pagina-inicio > section.accesos-inicio > article h3 {
+  margin-top: 0;
+  color: #204b76;
+}
+
+.pagina-inicio > section.accesos-inicio > article .boton-enlace {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.4rem 0;
+  color: #245d91;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #cba75a;
+  border-radius: 0;
+  font-weight: 700;
+}
+
+.pagina-inicio > section.accesos-inicio > article .boton-enlace:hover {
+  color: #123c68;
+  background: transparent;
+  transform: none;
+}
+
+.pagina-inicio > section.ruta-inicio > ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  list-style: none;
+  counter-reset: pasos;
+}
+
+.pagina-inicio > section.ruta-inicio > ol li {
+  position: relative;
+  min-height: 8rem;
+  padding: 3.3rem 1rem 1rem;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #c9dbea;
+  border-radius: 0.7rem;
+  counter-increment: pasos;
+}
+
+.pagina-inicio > section.ruta-inicio > ol li::before {
+  position: absolute;
+  top: 0.8rem;
+  left: 1rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  color: #173452;
+  background: #f0daa4;
+  border: 1px solid #cba75a;
+  border-radius: 50%;
+  content: counter(pasos);
+  font-weight: 700;
+}
+
+.pagina-inicio > aside {
+  position: relative;
+  overflow: hidden;
+  padding: 1.4rem 1.6rem;
+  background: linear-gradient(105deg, rgba(238, 246, 253, 0.96), rgba(255, 255, 255, 0.87));
+  border-left: 4px solid #cba75a;
+  border-radius: 0.2rem 0.8rem 0.8rem 0.2rem;
+}
+
+.pagina-inicio > aside h2 {
+  margin-top: 0;
+  color: #204b76;
+}
+
+@media (max-width: 700px) {
+  .pagina-inicio > section.ruta-inicio > ol {
+    grid-template-columns: 1fr;
+  }
+
+  .pagina-inicio > section.ruta-inicio > ol li {
+    min-height: 0;
+  }
+}
+
+/* Lenguaje visual compartido para todas las paginas */
+main > nav[aria-label="Ruta de navegación"] {
+  color: #dce9f4;
+  background: rgba(23, 52, 82, 0.84);
+  border: 1px solid rgba(203, 167, 90, 0.65);
+  border-radius: 0.35rem 0.75rem 0.75rem 0.75rem;
+  box-shadow: 0 0.35rem 1rem rgba(11, 34, 59, 0.12);
+}
+
+main > nav[aria-label="Ruta de navegación"] a {
+  color: #f0daa4;
+  text-decoration-color: rgba(240, 218, 164, 0.55);
+  text-underline-offset: 0.2em;
+}
+
+.pagina-guia > article > section {
+  position: relative;
+  padding: clamp(1.15rem, 2.7vw, 1.8rem);
+  background: linear-gradient(145deg, rgba(239, 247, 253, 0.94), rgba(223, 238, 250, 0.87));
+  border: 1px solid rgba(195, 216, 235, 0.95);
+  border-top: 3px solid #cba75a;
+  border-left: 1px solid rgba(195, 216, 235, 0.95);
+  border-radius: 0.35rem 0.85rem 0.85rem 0.85rem;
+  box-shadow: 0 0.45rem 1.2rem rgba(23, 52, 82, 0.08);
+}
+
+.pagina-guia > article > section h2 {
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(203, 167, 90, 0.55);
+}
+
+.pagina-guia > article > section > ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: pasos-guia;
+}
+
+.pagina-guia > article > section > ol > li {
+  position: relative;
+  min-height: 5.5rem;
+  padding: 2.8rem 0.9rem 0.9rem;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #c9dbea;
+  border-radius: 0.65rem;
+  counter-increment: pasos-guia;
+}
+
+.pagina-guia > article > section > ol > li::before {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.75rem;
+  display: grid;
+  width: 1.7rem;
+  height: 1.7rem;
+  place-items: center;
+  color: #173452;
+  background: #f0daa4;
+  border: 1px solid #cba75a;
+  border-radius: 50%;
+  content: counter(pasos-guia);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.pagina-guia > article > section > ul:not(.galeria-teyvat) > li {
+  margin-block: 0.4rem;
+}
+
+.pagina-guia > article > header:not(.encabezado-con-banner) {
+  background: linear-gradient(125deg, rgba(17, 43, 72, 0.96), rgba(49, 95, 140, 0.9));
+  border-radius: 0.35rem 1rem 1rem 1rem;
+  box-shadow: 0 0.8rem 1.8rem rgba(11, 34, 59, 0.18);
+}
+
+.pagina-guia > article > header:not(.encabezado-con-banner) h1 {
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.pagina-guia > article > aside {
+  padding: 1.4rem 1.6rem;
+  background: linear-gradient(105deg, rgba(238, 246, 253, 0.96), rgba(255, 255, 255, 0.87));
+  border: 1px solid rgba(195, 216, 235, 0.85);
+  border-left: 4px solid #cba75a;
+  border-radius: 0.2rem 0.8rem 0.8rem 0.2rem;
+  box-shadow: 0 0.35rem 1rem rgba(23, 52, 82, 0.07);
+}
+
+.pagina-guia > article > aside h2 {
+  margin-top: 0;
+  color: #204b76;
+}
+
+.pagina-guia .imagen-guia {
+  background: rgba(255, 255, 255, 0.76);
+  border-color: rgba(203, 167, 90, 0.55);
+  border-radius: 0.35rem 0.85rem 0.85rem 0.85rem;
+  box-shadow: 0 0.45rem 1.2rem rgba(11, 34, 59, 0.12);
+}
+
+.navegacion-paginas a {
+  padding: 0.65rem 0.95rem;
+  color: #173452;
+  background: rgba(239, 247, 253, 0.94);
+  border: 1px solid #cba75a;
+  border-radius: 0.3rem 0.65rem 0.65rem 0.65rem;
+  box-shadow: 0 0.25rem 0.7rem rgba(11, 34, 59, 0.1);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.navegacion-paginas a:hover {
+  color: #173452;
+  background: #f0daa4;
+  transform: translateY(-2px);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #cba75a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .pagina-guia > article > section > ol {
+    grid-template-columns: 1fr;
+  }
+
+  .pagina-guia > article > aside {
+    padding: 1rem;
+  }
+}
+
+/* Selector interactivo de la interfaz en Antes de jugar */
+section[aria-labelledby="interfaz"] .explorador-interfaz {
+  display: grid;
+  grid-template-columns: minmax(11rem, 0.72fr) minmax(0, 1.8fr);
+  gap: 1rem;
+  align-items: stretch;
+  margin: 1.2rem 0;
+}
+
+section[aria-labelledby="interfaz"] .opciones-interfaz {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+section[aria-labelledby="interfaz"] .opciones-interfaz button {
+  flex: 1 1 auto;
+  padding: 0.8rem 0.95rem;
+  color: #234b70;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid #c9dbea;
+  border-left: 3px solid transparent;
+  border-radius: 0.3rem 0.65rem 0.65rem 0.65rem;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+section[aria-labelledby="interfaz"] .opciones-interfaz button:hover {
+  background: rgba(255, 255, 255, 0.96);
+  transform: translateX(2px);
+}
+
+section[aria-labelledby="interfaz"] .opciones-interfaz button[aria-selected="true"] {
+  color: #fffaf0;
+  background: #204b76;
+  border-color: #cba75a;
+  border-left-color: #e4c879;
+}
+
+section[aria-labelledby="interfaz"] .panel-interfaz {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(12rem, 0.9fr);
+  gap: 1rem;
+  align-items: center;
+  min-width: 0;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #c9dbea;
+  border-radius: 0.35rem 0.8rem 0.8rem 0.8rem;
+}
+
+section[aria-labelledby="interfaz"] .imagen-interfaz {
+  margin: 0;
+}
+
+section[aria-labelledby="interfaz"] .imagen-interfaz img {
+  display: block;
+  width: 100%;
+  max-height: 14rem;
+  object-fit: contain;
+  background: #eaf2f8;
+}
+
+section[aria-labelledby="interfaz"] .detalle-interfaz-etiqueta {
+  margin: 0 0 0.3rem;
+  color: #8b6b2e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+section[aria-labelledby="interfaz"] .detalle-interfaz h3 {
+  margin: 0 0 0.55rem;
+  color: #204b76;
+  font-size: 1.35rem;
+}
+
+section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  section[aria-labelledby="interfaz"] .explorador-interfaz {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  section[aria-labelledby="interfaz"] .panel-interfaz {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 0.65rem;
+    padding: 0.7rem;
+  }
+
+  section[aria-labelledby="interfaz"] .imagen-interfaz img {
+    max-height: 10rem;
+  }
+
+  section[aria-labelledby="interfaz"] .imagen-interfaz figcaption {
+    padding: 0.4rem;
+    font-size: 0.78rem;
+  }
+
+  section[aria-labelledby="interfaz"] .opciones-interfaz {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

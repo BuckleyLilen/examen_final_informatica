@@ -84,18 +84,26 @@
 
       <section aria-labelledby="interfaz">
         <h2 id="interfaz">Reconocé la interfaz</h2>
-        <p>Mientras jugás, vas a encontrar accesos a distintas herramientas. Estas son algunas que te conviene ubicar:</p>
-        <figure class="imagen-guia imagen-guia-seccion">
-          <img src="../img/interfaz.png" alt="Menú de Genshin Impact abierto junto a una escena del juego">
-          <figcaption>El menú reúne accesos a funciones como el mapa, los personajes y el inventario.</figcaption>
-        </figure>
-        <ul>
-          <li><strong>Mapa:</strong> te ayuda a orientarte y consultar los lugares que ya descubriste.</li>
-          <li><strong>Menú:</strong> reúne opciones y accesos a distintas partes de la partida.</li>
-          <li><strong>Personajes:</strong> permite consultar y organizar a quienes forman parte de tu equipo.</li>
-          <li><strong>Indicaciones en pantalla:</strong> muestran qué acciones podés realizar en cada momento.</li>
-        </ul>
-        <p>La disposición puede variar según la plataforma. Explorá los menús a tu ritmo y prestá atención a las indicaciones del juego.</p>
+        <p>Elegí una opción para conocer los accesos que vas a encontrar durante la partida:</p>
+        <div class="explorador-interfaz">
+          <div class="opciones-interfaz" role="tablist" aria-label="Partes de la interfaz" aria-orientation="vertical">
+            <button id="opcion-mapa" type="button" role="tab" aria-selected="true" aria-controls="panel-interfaz" tabindex="0" data-titulo="Mapa" data-descripcion="Te ayuda a orientarte, consultar lugares descubiertos y decidir hacia dónde seguir. Podés abrirlo cuando quieras revisar tu ubicación.">Mapa</button>
+            <button id="opcion-menu" type="button" role="tab" aria-selected="false" aria-controls="panel-interfaz" tabindex="-1" data-titulo="Menú" data-descripcion="Reúne accesos a distintas funciones de la partida. Exploralo con calma para encontrar opciones como el inventario y otros sistemas del juego.">Menú</button>
+            <button id="opcion-personajes" type="button" role="tab" aria-selected="false" aria-controls="panel-interfaz" tabindex="-1" data-titulo="Personajes" data-descripcion="Desde esta sección podés consultar a tus personajes y revisar sus características. También es el lugar para organizar quiénes forman tu equipo.">Personajes</button>
+            <button id="opcion-indicaciones" type="button" role="tab" aria-selected="false" aria-controls="panel-interfaz" tabindex="-1" data-titulo="Indicaciones en pantalla" data-descripcion="Los avisos y botones que aparecen en pantalla te muestran acciones posibles según el lugar o la situación. Pueden variar según la plataforma.">Indicaciones en pantalla</button>
+          </div>
+          <div class="panel-interfaz" id="panel-interfaz" role="tabpanel" aria-labelledby="opcion-mapa" tabindex="0" aria-live="polite">
+            <figure class="imagen-guia imagen-interfaz">
+              <img src="../img/interfaz.png" alt="Menú de Genshin Impact abierto junto a una escena del juego" loading="lazy">
+              <figcaption>La interfaz reúne accesos para recorrer y organizar tu partida.</figcaption>
+            </figure>
+            <div class="detalle-interfaz">
+              <p class="detalle-interfaz-etiqueta">Explorá la interfaz</p>
+              <h3 id="titulo-interfaz">Mapa</h3>
+              <p id="descripcion-interfaz">Te ayuda a orientarte, consultar lugares descubiertos y decidir hacia dónde seguir. Podés abrirlo cuando quieras revisar tu ubicación.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="glosario">
@@ -133,5 +141,6 @@
     </nav>
   </footer>
   <script src="../js/menu.js"></script>
+  <script src="../js/interfaz-guia.js"></script>
 </body>
 </html>
