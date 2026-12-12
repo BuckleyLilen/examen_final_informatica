@@ -1,0 +1,113 @@
+// Preguntas basadas en las reacciones explicadas en la guía de Combate.
+const preguntas = [
+  {
+    combinacion: "Hydro + Cryo",
+    opciones: ["Vaporización", "Congelación", "Florecimiento"],
+    correcta: "Congelación",
+    explicacion: "Hydro y Cryo pueden dejar inmóvil a un enemigo durante un tiempo.",
+    pista: "Hydro y Cryo pueden dejar a un enemigo inmóvil por un tiempo."
+  },
+  {
+    combinacion: "Pyro + Hydro",
+    opciones: ["Florecimiento", "Vaporización", "Congelación"],
+    correcta: "Vaporización",
+    explicacion: "Vaporización aumenta el daño del ataque que activa la reacción. El orden de aplicación influye en el resultado.",
+    pista: "Esta reacción aumenta el daño del ataque que la activa."
+  },
+  {
+    combinacion: "Dendro + Hydro",
+    opciones: ["Vaporización", "Florecimiento", "Congelación"],
+    correcta: "Florecimiento",
+    explicacion: "Florecimiento genera núcleos Dendro que pueden reaccionar de otras maneras.",
+    pista: "La combinación genera núcleos Dendro."
+  }
+];
+
+const progresoPregunta = document.getElementById("progreso-pregunta");
+const combinacionElemental = document.getElementById("combinacion-elemental");
+const opcionesReaccion = document.querySelectorAll(".opcion-reaccion");
+const mensajeRespuesta = document.getElementById("mensaje-respuesta");
+const puntajeMostrado = document.getElementById("puntaje");
+const botonSiguiente = document.getElementById("siguiente-pregunta");
+const listaOpciones = document.getElementById("opciones-reaccion");
+const pistaElemental = document.getElementById("pista-elemental");
+
+let preguntaActual = 0;
+let puntaje = 0;
+let respondida = false;
+let desafioTerminado = false;
+
+function mostrarPregunta() {
+  const pregunta = preguntas[preguntaActual];
+
+  progresoPregunta.textContent = `Pregunta ${preguntaActual + 1} de ${preguntas.length}`;
+  combinacionElemental.textContent = pregunta.combinacion;
+  pistaElemental.textContent = pregunta.pista;
+  mensajeRespuesta.textContent = "";
+  botonSiguiente.disabled = true;
+  botonSiguiente.textContent = "Siguiente pregunta";
+  respondida = false;
+
+  opcionesReaccion.forEach(function (boton, indice) {
+    boton.textContent = pregunta.opciones[indice];
+    boton.disabled = false;
+    boton.removeAttribute("aria-pressed");
+  });
+}
+
+opcionesReaccion.forEach(function (boton) {
+  boton.addEventListener("click", function () {
+    if (respondida || desafioTerminado) {
+      return;
+    }
+
+    respondida = true;
+    const pregunta = preguntas[preguntaActual];
+    const respuestaCorrecta = boton.textContent === pregunta.correcta;
+
+    opcionesReaccion.forEach(function (opcion) {
+      opcion.disabled = true;
+    });
+    boton.setAttribute("aria-pressed", "true");
+
+    if (respuestaCorrecta) {
+      puntaje = puntaje + 1;
+      puntajeMostrado.textContent = puntaje;
+      mensajeRespuesta.textContent = `¡Correcto! ${pregunta.explicacion}`;
+    } else {
+      mensajeRespuesta.textContent = `Todavía no. La respuesta correcta es ${pregunta.correcta}. ${pregunta.explicacion}`;
+    }
+
+    botonSiguiente.disabled = false;
+    if (preguntaActual === preguntas.length - 1) {
+      botonSiguiente.textContent = "Ver resultado";
+    }
+  });
+});
+
+botonSiguiente.addEventListener("click", function () {
+  if (desafioTerminado) {
+    preguntaActual = 0;
+    puntaje = 0;
+    puntajeMostrado.textContent = puntaje;
+    desafioTerminado = false;
+    listaOpciones.hidden = false;
+    mostrarPregunta();
+    return;
+  }
+
+  if (preguntaActual < preguntas.length - 1) {
+    preguntaActual = preguntaActual + 1;
+    mostrarPregunta();
+    return;
+  }
+
+  desafioTerminado = true;
+  progresoPregunta.textContent = "Resultado final";
+  combinacionElemental.textContent = "Desafío completado";
+  mensajeRespuesta.textContent = `Terminaste el desafío con ${puntaje} de ${preguntas.length} respuestas correctas.`;
+  listaOpciones.hidden = true;
+  botonSiguiente.textContent = "Volver a jugar";
+});
+
+mostrarPregunta();
