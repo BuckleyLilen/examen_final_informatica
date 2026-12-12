@@ -61,7 +61,7 @@
   </nav>
   </header>
 
-  <main class="pagina-guia">
+  <main class="pagina-guia pagina-elementos">
     <nav aria-label="Ruta de navegación">
       <a href="../index.html">Inicio</a> / <span>Combate</span> / <span>Elementos y reacciones</span>
     </nav>
@@ -76,7 +76,7 @@
         </div>
       </header>
 
-      <section aria-labelledby="elementos">
+      <section class="tablero-elemental" aria-labelledby="elementos">
         <h2 id="elementos">Los siete elementos</h2>
         <p>Elegí una ficha para ver una asociación básica y una combinación de ejemplo.</p>
         <ul>
@@ -94,18 +94,15 @@
         </article>
       </section>
 
-      <section aria-labelledby="reacciones">
+      <section class="panel-reacciones" aria-labelledby="reacciones">
         <h2 id="reacciones">Tres reacciones para conocer</h2>
         <p>Estas combinaciones sirven como una primera referencia. El efecto depende de los elementos que se apliquen y, en algunos casos, del orden.</p>
-        <dl>
-          <dt>Hydro + Cryo: Congelación</dt>
-          <dd>Puede dejar inmóvil a un enemigo durante un tiempo.</dd>
+        <dl class="reacciones-combinaciones">
+          <div class="combinacion-reaccion"><dt><span>Hydro + Cryo</span><strong>Congelación</strong></dt><dd>Puede dejar inmóvil a un enemigo durante un tiempo.</dd></div>
 
-          <dt>Pyro + Hydro: Vaporización</dt>
-          <dd>La reacción aumenta el daño del ataque que la activa. El orden de aplicación influye en el resultado.</dd>
+          <div class="combinacion-reaccion"><dt><span>Pyro + Hydro</span><strong>Vaporización</strong></dt><dd>La reacción aumenta el daño del ataque que la activa. El orden de aplicación influye en el resultado.</dd></div>
 
-          <dt>Dendro + Hydro: Florecimiento</dt>
-          <dd>La combinación genera núcleos Dendro que pueden reaccionar de otras maneras.</dd>
+          <div class="combinacion-reaccion"><dt><span>Dendro + Hydro</span><strong>Florecimiento</strong></dt><dd>La combinación genera núcleos Dendro que pueden reaccionar de otras maneras.</dd></div>
         </dl>
       </section>
 
