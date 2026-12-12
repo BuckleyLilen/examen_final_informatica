@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -68,9 +69,9 @@
         <h1 id="presentacion">Una guía para arrancar en Teyvat</h1>
         <p>¿Recién empezás Genshin Impact? Acá podés aprender lo básico para jugar y explorar a tu ritmo, sin spoilers de la historia.</p>
         <p class="inicio-acciones">
-          <a class="accion-principal" href="empezar/antes-de-jugar.html">Empezar desde cero</a>
-          <a class="accion-secundaria" href="combate/elementos-y-reacciones.html">Entender el combate</a>
-          <a class="accion-secundaria" href="https://genshin.hoyoverse.com/es/download" target="_blank" rel="noopener noreferrer">Descargar el juego</a>
+          <a class="accion-principal btn" href="empezar/antes-de-jugar.html">Empezar desde cero</a>
+          <a class="accion-secundaria btn" href="combate/elementos-y-reacciones.html">Entender el combate</a>
+          <a class="accion-secundaria btn" href="https://genshin.hoyoverse.com/es/download" target="_blank" rel="noopener noreferrer">Descargar el juego</a>
         </p>
       </div>
       <ul class="inicio-claves" aria-label="Características de la guía">
@@ -80,6 +81,21 @@
       </ul>
     </section>
 
+    <section class="musica-inicio" aria-labelledby="tema-inicio">
+      <div>
+        <p class="etiqueta-musica">SONIDO DE TEYVAT</p>
+        <h2 id="tema-inicio">La música del menú</h2>
+        <p>Escuchá el tema principal de Genshin Impact. La reproducción empieza cuando vos la activás y podés pausarla en cualquier momento.</p>
+      </div>
+      <iframe
+        src="https://open.spotify.com/embed/track/6MZoXnbjDE2VgUWeMJgrrn?utm_source=generator"
+        title="Reproductor de audio: Genshin Impact Main Theme, Yu-Peng Chen y HOYO-MiX"
+        width="100%"
+        height="152"
+        loading="lazy"
+        allow="encrypted-media">
+      </iframe>
+    </section>
     <section class="accesos-inicio" aria-labelledby="buscar-tema">
       <h2 id="buscar-tema">¿Qué venís a buscar?</h2>
 
@@ -146,5 +162,6 @@
     </nav>
   </footer>
   <script src="js/menu.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IE0B0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>
 </html>

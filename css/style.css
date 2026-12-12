@@ -3071,3 +3071,58 @@ h3 { font-size: 1.29rem; }
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.pagina-inicio > .musica-inicio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.8fr);
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  background: linear-gradient(120deg, rgba(239, 247, 253, 0.91), rgba(225, 239, 251, 0.82));
+  border: 1px solid rgba(195, 216, 235, 0.95);
+  border-left: 4px solid #cba75a;
+  border-radius: 0.35rem 0.85rem 0.85rem 0.85rem;
+}
+
+.pagina-inicio .musica-inicio h2 {
+  margin: 0 0 0.4rem;
+  color: #234b70;
+}
+
+.pagina-inicio .musica-inicio p:last-child {
+  margin-bottom: 0;
+}
+
+.pagina-inicio .etiqueta-musica {
+  margin: 0 0 0.25rem;
+  color: #8b6b2e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.pagina-inicio .musica-inicio iframe {
+  display: block;
+  width: 100%;
+  height: 152px;
+  min-height: 152px;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+}
+
+@media (max-width: 700px) {
+  .pagina-inicio > .musica-inicio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagina-inicio .musica-inicio iframe {
+  display: block;
+  width: 100%;
+  height: 152px;
+  min-height: 152px;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+}
+}
