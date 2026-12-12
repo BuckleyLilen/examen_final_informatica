@@ -71,6 +71,7 @@ botonesPostales.forEach(function (boton) {
   });
 });
 
+//El carrusel se activa cuando el usuario selecciona una imagen
 carruselGaleria.addEventListener("slid.bs.carousel", actualizarContador);
 visorGaleria.addEventListener("hidden.bs.modal", function () {
   if (carruselBootstrap) {

@@ -10,6 +10,7 @@ const errorTema = document.querySelector("#error-tema");
 const errorPregunta = document.querySelector("#error-pregunta");
 const mensajeError = document.querySelector("#mensaje-error");
 
+//valida que los campos estén completos y nocontengan caracteres no permitidos
 function validarNombre() {
   const nombreOriginal = campoNombre.value;
   campoNombre.value = nombreOriginal.replace(/[0-9]/g, "");
@@ -76,11 +77,13 @@ function validarPregunta() {
   return true;
 }
 
+//Se activa la validacion cuando el usuario selecciona la opcion
 campoNombre.addEventListener("input", validarNombre);
 campoCorreo.addEventListener("input", validarCorreo);
 campoTema.addEventListener("change", validarTema);
 campoPregunta.addEventListener("input", validarPregunta);
 
+//Valida los datos para permitirle al usuario enviar el form
 formularioContacto.addEventListener("submit", function (evento) {
   evento.preventDefault();
   let primerCampoInvalido = null;

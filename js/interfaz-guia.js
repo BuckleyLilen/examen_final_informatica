@@ -1,3 +1,4 @@
+//Declara las variables
 const opcionesInterfaz = document.querySelectorAll("[role='tab'][data-descripcion]");
 const panelInterfaz = document.querySelector("#panel-interfaz");
 const tituloInterfaz = document.querySelector("#titulo-interfaz");
@@ -10,6 +11,7 @@ function seleccionarOpcion(opcion, moverFoco) {
     otraOpcion.setAttribute("tabindex", seleccionada ? "0" : "-1");
   });
 
+  //llena las variables que declaro
   panelInterfaz.setAttribute("aria-labelledby", opcion.id);
   tituloInterfaz.textContent = opcion.dataset.titulo;
   descripcionInterfaz.textContent = opcion.dataset.descripcion;
@@ -19,12 +21,13 @@ function seleccionarOpcion(opcion, moverFoco) {
   }
 }
 
+//suscribe a los botones al evento click
 opcionesInterfaz.forEach(function (opcion, indice) {
   opcion.addEventListener("click", function () {
     seleccionarOpcion(opcion, false);
   });
 
-  opcion.addEventListener("keydown", function (evento) {
+  /*opcion.addEventListener("keydown", function (evento) {
     let nuevoIndice = indice;
 
     if (evento.key === "ArrowDown" || evento.key === "ArrowRight") {
@@ -41,5 +44,5 @@ opcionesInterfaz.forEach(function (opcion, indice) {
 
     evento.preventDefault();
     seleccionarOpcion(opcionesInterfaz[nuevoIndice], true);
-  });
-});
+  });*/
+}); 

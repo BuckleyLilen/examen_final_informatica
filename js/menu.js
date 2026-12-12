@@ -1,7 +1,9 @@
+//Declara los botones
 const botonMenu = document.querySelector("#boton-menu");
 const menuPrincipal = document.querySelector("#menu-principal");
 const botonesSubmenu = document.querySelectorAll(".boton-submenu");
 
+//Lo suscribe al evento click
 botonMenu.addEventListener("click", function () {
   const menuAbierto = botonMenu.getAttribute("aria-expanded") === "true";
   botonMenu.setAttribute("aria-expanded", !menuAbierto);
@@ -9,6 +11,7 @@ botonMenu.addEventListener("click", function () {
   menuPrincipal.classList.toggle("menu-abierto");
 });
 
+//Sucribe al evento click al submenu
 botonesSubmenu.forEach(function (boton) {
   boton.addEventListener("click", function () {
     const submenu = document.getElementById(boton.getAttribute("aria-controls"));
@@ -29,6 +32,7 @@ botonesSubmenu.forEach(function (boton) {
   });
 });
 
+//Boton de volver arriba
 const botonVolverArriba = document.createElement("button");
 botonVolverArriba.type = "button";
 botonVolverArriba.className = "boton-volver-arriba";
@@ -38,6 +42,7 @@ botonVolverArriba.textContent = "↑";
 botonVolverArriba.hidden = true;
 document.body.appendChild(botonVolverArriba);
 
+//permite a la ventana el scroll para volver arriba
 window.addEventListener("scroll", function () {
   botonVolverArriba.hidden = window.scrollY < 300;
 }, { passive: true });

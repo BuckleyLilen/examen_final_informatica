@@ -1,4 +1,6 @@
-// Preguntas basadas en las reacciones explicadas en la guía de Combate.
+// Preguntas basadas en las reacciones explicadas en la guía de Combate. 
+// Una lista que contiene las preguntas de la trivia (la estructura contiene pregunta - 
+// posibles respuestas - respuesta correcta - explicación - pista)
 const preguntas = [
   {
     consigna: "Hydro + Cryo",
@@ -65,9 +67,11 @@ const preguntas = [
   }
 ];
 
+//Recibe la lista de preguntas y la devuelve mezclada
 function mezclarElementos(elementos) {
   const elementosMezclados = elementos.slice();
 
+  //recorre la lista elemento por elemento , genera un num aleatorio entre 0 y el length de la lista
   for (let indice = elementosMezclados.length - 1; indice > 0; indice--) {
     const indiceAleatorio = Math.floor(Math.random() * (indice + 1));
     const elementoTemporal = elementosMezclados[indice];
@@ -78,6 +82,7 @@ function mezclarElementos(elementos) {
   return elementosMezclados;
 }
 
+//Elementos en pantalla de la trivia
 const progresoPregunta = document.getElementById("progreso-pregunta");
 const combinacionElemental = document.getElementById("combinacion-elemental");
 const opcionesReaccion = document.querySelectorAll(".opcion-reaccion");
@@ -90,12 +95,15 @@ const figuraReaccion = document.getElementById("imagen-reaccion");
 const ilustracionReaccion = document.getElementById("ilustracion-reaccion");
 const nombreReaccion = document.getElementById("nombre-reaccion");
 
+//Declara la variable y la inicializa (le da un valor inicial)
 let preguntaActual = 0;
 let preguntasDeLaPartida = mezclarElementos(preguntas);
 let puntaje = 0;
 let respondida = false;
 let desafioTerminado = false;
 
+//recibe la pregunta del usuario, a partir de una comb devuelve una reaccion
+//compara lo que respondió el usuario con la reacción y devuelve V O F
 function obtenerReaccion(pregunta) {
   const reaccionesPorCombinacion = {
     "Hydro + Cryo": "Congelación",
@@ -103,8 +111,9 @@ function obtenerReaccion(pregunta) {
     "Dendro + Hydro": "Florecimiento"
   };
   return reaccionesPorCombinacion[pregunta.correcta] || pregunta.correcta;
-}
+} //verdadero o falso
 
+//Llama a obtener reacción y le asigna una imagen a cada una
 function mostrarImagenReaccion(pregunta) {
   const reaccion = obtenerReaccion(pregunta);
   const imagenes = {
@@ -118,9 +127,12 @@ function mostrarImagenReaccion(pregunta) {
   figuraReaccion.hidden = false;
 }
 
+//Llama a la función mezclar elementos que devuelve preguntas de la partida mixeadas
+//Y muestra las preguntas de la lista recibida
 function mostrarPregunta() {
   const pregunta = preguntasDeLaPartida[preguntaActual];
 
+  //muestra la pregunta seleccionada
   progresoPregunta.textContent = `Pregunta ${preguntaActual + 1} de ${preguntasDeLaPartida.length}`;
   combinacionElemental.textContent = pregunta.consigna;
   pistaElemental.textContent = pregunta.pista;
@@ -132,6 +144,7 @@ function mostrarPregunta() {
 
   const opcionesMezcladas = mezclarElementos(pregunta.opciones);
 
+  //Propiedades del boton
   opcionesReaccion.forEach(function (boton, indice) {
     boton.textContent = opcionesMezcladas[indice];
     boton.disabled = false;
@@ -139,21 +152,26 @@ function mostrarPregunta() {
   });
 }
 
+//Controla que la pregunta esté respondida o que no sea la ultima
+//para pasar a la siguiente
 opcionesReaccion.forEach(function (boton) {
   boton.addEventListener("click", function () {
     if (respondida || desafioTerminado) {
       return;
     }
 
+    //verifica si la respuesta es correcta 
     respondida = true;
     const pregunta = preguntasDeLaPartida[preguntaActual];
     const respuestaCorrecta = boton.textContent === pregunta.correcta;
 
+    //reseteo de propiedades del botón
     opcionesReaccion.forEach(function (opcion) {
       opcion.disabled = true;
     });
     boton.setAttribute("aria-pressed", "true");
 
+    //si la respuesta es correcta incrementa en 1 el puntaje
     if (respuestaCorrecta) {
       puntaje = puntaje + 1;
       puntajeMostrado.textContent = puntaje;
@@ -162,6 +180,7 @@ opcionesReaccion.forEach(function (boton) {
       mensajeRespuesta.textContent = `Todavía no. La respuesta correcta es ${pregunta.correcta}. ${pregunta.explicacion}`;
     }
 
+    //Muestra la respuesta junto con su imagen 
     mostrarImagenReaccion(pregunta);
     botonSiguiente.disabled = false;
     if (preguntaActual === preguntasDeLaPartida.length - 1) {
@@ -170,6 +189,7 @@ opcionesReaccion.forEach(function (boton) {
   });
 });
 
+//Cuando finaliza el desafio se reinicia la partida
 botonSiguiente.addEventListener("click", function () {
   if (desafioTerminado) {
     preguntaActual = 0;
@@ -182,12 +202,14 @@ botonSiguiente.addEventListener("click", function () {
     return;
   }
 
+  //Controla si no se repondió la ultima pregunta se incrementa el contadot de preguntas y pasa a la siguiente
   if (preguntaActual < preguntasDeLaPartida.length - 1) {
     preguntaActual = preguntaActual + 1;
     mostrarPregunta();
     return;
   }
 
+  //Cuando finaliza el juego muestra los mensajes al usuario
   desafioTerminado = true;
   progresoPregunta.textContent = "Resultado final";
   combinacionElemental.textContent = "Desafío completado";
