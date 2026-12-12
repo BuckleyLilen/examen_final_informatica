@@ -82,6 +82,7 @@ campoTema.addEventListener("change", validarTema);
 campoPregunta.addEventListener("input", validarPregunta);
 
 formularioContacto.addEventListener("submit", function (evento) {
+  evento.preventDefault();
   let primerCampoInvalido = null;
 
   if (!validarNombre()) {
@@ -98,10 +99,37 @@ formularioContacto.addEventListener("submit", function (evento) {
   }
 
   if (primerCampoInvalido !== null) {
-    evento.preventDefault();
     mensajeError.textContent = "Revisá los campos marcados antes de enviar.";
     primerCampoInvalido.focus();
   } else {
     mensajeError.textContent = "";
+    const botonEnviar = formularioContacto.querySelector('button[type="submit"]');
+    botonEnviar.disabled = true;
+    botonEnviar.textContent = "Enviando...";
+
+    fetch("https://formsubmit.co/ajax/buckleylilen4@gmail.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify(Object.fromEntries(new FormData(formularioContacto)))
+    })
+      .then((respuesta) => respuesta.json())
+      .then((resultado) => {
+        if (resultado.success === "true" || resultado.success === true) {
+          mensajeError.textContent = "¡Listo! Tu pregunta fue enviada.";
+          formularioContacto.reset();
+        } else {
+          mensajeError.textContent = resultado.message || "No se pudo enviar. Revisá si activaste el formulario desde el correo de FormSubmit.";
+        }
+      })
+      .catch(() => {
+        mensajeError.textContent = "No se pudo conectar para enviar. Revisá tu conexión e intentá de nuevo.";
+      })
+      .finally(() => {
+        botonEnviar.disabled = false;
+        botonEnviar.textContent = "Enviar pregunta";
+      });
   }
 });

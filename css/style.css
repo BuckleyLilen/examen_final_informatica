@@ -362,11 +362,15 @@ main > article > section {
   display: none;
 }
 
-.visor-galeria {
+.visor-galeria .modal-dialog {
   width: min(92vw, 74rem);
   max-width: 92vw;
+  margin: 1.75rem auto;
+}
+
+.visor-galeria .modal-content {
   max-height: 90vh;
-  padding: 1rem;
+  overflow: hidden;
   color: #173452;
   background: #f7fafd;
   border: 1px solid #d6c080;
@@ -374,46 +378,37 @@ main > article > section {
   box-shadow: 0 1rem 3rem rgba(5, 20, 36, 0.45);
 }
 
-.visor-galeria::backdrop {
-  background: rgba(8, 24, 43, 0.8);
-}
-
-.visor-galeria-cabecera {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.75rem;
-}
-
 .visor-galeria-cabecera h2 {
   margin: 0;
 }
 
-.visor-galeria > img {
+#carrusel-galeria .carousel-item {
+  text-align: center;
+}
+
+#carrusel-galeria .imagen-carrusel-teyvat {
   display: block;
   width: 100%;
-  max-height: 76vh;
+  max-height: 68vh;
   object-fit: contain;
   clip-path: inset(2% 3% 4% 2%);
 }
 
-.visor-galeria-controles {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
+#carrusel-galeria .carousel-control-prev-icon,
+#carrusel-galeria .carousel-control-next-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  filter: invert(1);
 }
 
-.visor-galeria-controles span {
+.visor-galeria-controles {
+  justify-content: center;
   color: #526c85;
 }
-
 @media (max-width: 500px) {
-  .visor-galeria-controles button {
-    padding: 0.55rem 0.65rem;
-    font-size: 0.9rem;
+  #carrusel-galeria .carousel-control-prev,
+  #carrusel-galeria .carousel-control-next {
+    width: 2.5rem;
   }
 }
 

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link rel="stylesheet" href="../css/bootstrap.min.css">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -120,25 +120,31 @@
         </div>
       </section>
 
-      <dialog class="visor-galeria" id="visor-galeria" aria-labelledby="titulo-visor">
-        <div class="visor-galeria-cabecera">
-          <h2 id="titulo-visor"></h2>
-          <button type="button" id="cerrar-visor" aria-label="Cerrar imagen ampliada">Cerrar</button>
-        </div>
-        <img id="imagen-ampliada" src="" alt="">
-        <div class="visor-galeria-controles" aria-label="Navegación de imágenes">
-          <button type="button" id="postal-anterior">← Anterior</button>
-          <span id="contador-postales" aria-live="polite"></span>
-          <button type="button" id="postal-siguiente">Siguiente →</button>
-        </div>
-      </dialog>
-
       <nav class="navegacion-paginas" aria-label="Continuar con la guía">
         <a href="recoleccion-y-materiales.html">Volver: Recolección y materiales</a>
         <a href="../combate/elementos-y-reacciones.html">Seguir: Elementos y reacciones</a>
       </nav>
     </article>
   </main>
+
+        <div class="modal fade visor-galeria" id="visor-galeria" tabindex="-1" aria-labelledby="titulo-visor" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content">
+        <div class="modal-header visor-galeria-cabecera">
+          <h2 class="modal-title" id="titulo-visor"></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar imagen ampliada"></button>
+        </div>
+        <div class="modal-body">
+          <div id="carrusel-galeria" class="carousel slide" tabindex="0" aria-label="Imágenes de Teyvat">
+            <div class="carousel-inner" id="carrusel-galeria-contenido"></div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carrusel-galeria" data-bs-slide="prev" aria-label="Imagen anterior"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carrusel-galeria" data-bs-slide="next" aria-label="Imagen siguiente"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="modal-footer visor-galeria-controles"><span id="contador-postales" aria-live="polite"></span></div>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <p class="texto-pie"><strong>Teyvat desde cero</strong><br><span>Guía para empezar en Teyvat, sin spoilers.</span></p>
@@ -148,7 +154,7 @@
     </nav>
   </footer>
   <script src="../js/menu.js"></script>
+  <script src="../js/bootstrap.bundle.min.js"></script>
   <script src="../js/galeria-teyvat.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IE0B0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>
 </html>

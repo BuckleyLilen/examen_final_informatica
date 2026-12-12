@@ -5,13 +5,10 @@ const postalesGaleria = document.querySelectorAll(".postal-teyvat");
 filtrosGaleria.forEach(function (filtro) {
   filtro.addEventListener("click", function () {
     const nacionElegida = filtro.dataset.filtro;
-
     filtrosGaleria.forEach(function (otroFiltro) {
       otroFiltro.setAttribute("aria-pressed", "false");
     });
-
     filtro.setAttribute("aria-pressed", "true");
-
     postalesGaleria.forEach(function (postal) {
       const mostrarTodas = nacionElegida === "todas";
       const coincideNacion = postal.dataset.nacion === nacionElegida;
@@ -20,64 +17,65 @@ filtrosGaleria.forEach(function (filtro) {
   });
 });
 
-// Abrimos cada imagen en una ventana ampliada.
+// Bootstrap administra el modal y el carrusel de imágenes.
 const visorGaleria = document.querySelector("#visor-galeria");
-const imagenAmpliada = document.querySelector("#imagen-ampliada");
+const carruselGaleria = document.querySelector("#carrusel-galeria");
+const contenidoCarrusel = document.querySelector("#carrusel-galeria-contenido");
 const tituloVisor = document.querySelector("#titulo-visor");
-const botonCerrarVisor = document.querySelector("#cerrar-visor");
-const botonesPostales = document.querySelectorAll(".boton-postal");
-const botonPostalAnterior = document.querySelector("#postal-anterior");
-const botonPostalSiguiente = document.querySelector("#postal-siguiente");
 const contadorPostales = document.querySelector("#contador-postales");
-let postalesVisibles = [];
-let indicePostalActual = 0;
+const botonesPostales = document.querySelectorAll(".boton-postal");
+const modalBootstrap = bootstrap.Modal.getOrCreateInstance(visorGaleria);
+let carruselBootstrap = null;
 
-function mostrarPostal(indice) {
-  indicePostalActual = (indice + postalesVisibles.length) % postalesVisibles.length;
-  const botonActual = postalesVisibles[indicePostalActual];
-  const imagenPostal = botonActual.querySelector("img");
-  imagenAmpliada.src = imagenPostal.src;
-  imagenAmpliada.alt = imagenPostal.alt;
-  tituloVisor.innerText = botonActual.dataset.titulo;
-  contadorPostales.innerText = (indicePostalActual + 1) + " / " + postalesVisibles.length;
+function crearDiapositiva(boton, esActiva) {
+  const imagenOriginal = boton.querySelector("img");
+  const diapositiva = document.createElement("div");
+  diapositiva.className = "carousel-item";
+  if (esActiva) diapositiva.classList.add("active");
+  const imagen = document.createElement("img");
+  imagen.src = imagenOriginal.src;
+  imagen.alt = imagenOriginal.alt;
+  imagen.className = "imagen-carrusel-teyvat";
+  diapositiva.appendChild(imagen);
+  return diapositiva;
+}
+
+function actualizarContador() {
+  const diapositivas = Array.from(contenidoCarrusel.querySelectorAll(".carousel-item"));
+  const indiceActual = diapositivas.findIndex(function (diapositiva) {
+    return diapositiva.classList.contains("active");
+  });
+  contadorPostales.innerText = (indiceActual + 1) + " / " + diapositivas.length;
 }
 
 botonesPostales.forEach(function (boton) {
   boton.addEventListener("click", function () {
-    postalesVisibles = Array.from(botonesPostales).filter(function (otraPostal) {
+    const postalesVisibles = Array.from(botonesPostales).filter(function (otraPostal) {
       return !otraPostal.closest(".postal-teyvat").hidden;
     });
-    indicePostalActual = postalesVisibles.indexOf(boton);
-    mostrarPostal(indicePostalActual);
-    visorGaleria.showModal();
-    botonPostalAnterior.focus();
+    const indiceSeleccionado = postalesVisibles.indexOf(boton);
+    contenidoCarrusel.replaceChildren();
+    postalesVisibles.forEach(function (postal, indice) {
+      contenidoCarrusel.appendChild(crearDiapositiva(postal, indice === indiceSeleccionado));
+    });
+    tituloVisor.innerText = boton.dataset.titulo;
+    actualizarContador();
+    if (carruselBootstrap) carruselBootstrap.dispose();
+    carruselBootstrap = new bootstrap.Carousel(carruselGaleria, {
+      interval: false,
+      keyboard: true,
+      touch: true,
+      wrap: true
+    });
+    modalBootstrap.show();
   });
 });
 
-botonPostalAnterior.addEventListener("click", function () {
-  mostrarPostal(indicePostalActual - 1);
-});
-
-botonPostalSiguiente.addEventListener("click", function () {
-  mostrarPostal(indicePostalActual + 1);
-});
-
-visorGaleria.addEventListener("keydown", function (evento) {
-  if (evento.key === "ArrowLeft") {
-    mostrarPostal(indicePostalActual - 1);
+carruselGaleria.addEventListener("slid.bs.carousel", actualizarContador);
+visorGaleria.addEventListener("hidden.bs.modal", function () {
+  if (carruselBootstrap) {
+    carruselBootstrap.dispose();
+    carruselBootstrap = null;
   }
-
-  if (evento.key === "ArrowRight") {
-    mostrarPostal(indicePostalActual + 1);
-  }
-});
-
-botonCerrarVisor.addEventListener("click", function () {
-  visorGaleria.close();
-});
-
-visorGaleria.addEventListener("click", function (evento) {
-  if (evento.target === visorGaleria) {
-    visorGaleria.close();
-  }
+  contenidoCarrusel.replaceChildren();
 });
