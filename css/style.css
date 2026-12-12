@@ -11,6 +11,8 @@ body > header > a {
 
 body {
   margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.6;
   color: #173452;
   background-color: #dcecfb;
   background-image: url("../img/fondo.jpeg");
@@ -71,8 +73,8 @@ body > header nav a[aria-current="page"] {
 }
 
 main {
-  width: 90%;
-  max-width: 960px;
+  width: 94%;
+  max-width: 1200px;
   margin: 2rem auto;
 }
 
@@ -579,7 +581,7 @@ section[aria-labelledby="elementos"] ul {
 }
 
 section[aria-labelledby="elementos"] li {
-  flex: 1 1 10rem;
+  flex: 1 1 13rem;
   margin: 0.35rem;
 }
 
@@ -611,6 +613,7 @@ section[aria-labelledby="elementos"] li article button {
 }
 
 button {
+  font-size: inherit;
   padding: 0.65rem 1rem;
   color: #ffffff;
   background-color: #315f8c;
@@ -686,6 +689,7 @@ label {
 input,
 select,
 textarea {
+  font-size: inherit;
   width: 100%;
   max-width: 36rem;
   padding: 0.65rem;
