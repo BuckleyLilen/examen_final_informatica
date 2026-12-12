@@ -1,0 +1,304 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #173452;
+  background-color: #dcecfb;
+  background-image: url("../img/fondo.jpeg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: auto 112%;
+  background-attachment: fixed;
+}
+
+a {
+  color: #245d91;
+}
+
+a:hover {
+  color: #123c68;
+}
+
+body > header {
+  padding: 1.25rem 5%;
+  background-color: rgba(225, 240, 255, 0.92);
+  border-bottom: 2px solid #bfd5ea;
+}
+
+body > header > a {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #173452;
+  text-decoration: none;
+}
+
+body > header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+body > header nav li {
+  margin: 0.2rem 0.35rem 0.2rem 0;
+}
+
+body > header nav a {
+  display: block;
+  padding: 0.55rem 0.8rem;
+  color: #1e4d79;
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid #c7d9eb;
+  border-radius: 0.55rem;
+  text-decoration: none;
+}
+
+body > header nav a:hover,
+body > header nav a[aria-current="page"] {
+  color: #ffffff;
+  background-color: #315f8c;
+  border-color: #315f8c;
+}
+
+main {
+  width: 90%;
+  max-width: 960px;
+  margin: 2rem auto;
+}
+
+main > nav[aria-label="Ruta de navegación"] {
+  margin-bottom: 1rem;
+  padding: 0.7rem 1rem;
+  color: #234b70;
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid #d0e1f1;
+  border-radius: 0.6rem;
+}
+
+main > section,
+main > article {
+  margin-bottom: 1.25rem;
+  padding: 1.5rem;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid #d4e3f1;
+  border-radius: 0.9rem;
+}
+
+main > article > header {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+main > article > section {
+  margin: 1.5rem 0;
+}
+
+main > section[aria-labelledby="buscar-tema"] {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+main > section[aria-labelledby="buscar-tema"] > h2 {
+  width: 100%;
+}
+
+main > section[aria-labelledby="buscar-tema"] > article {
+  flex: 1 1 17rem;
+  margin: 0.4rem;
+  padding: 1rem;
+  background-color: rgba(243, 249, 255, 0.95);
+  border: 1px solid #d5e4f2;
+  border-radius: 0.7rem;
+}
+
+section[aria-labelledby="elementos"] ul {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+section[aria-labelledby="elementos"] li {
+  flex: 1 1 10rem;
+  margin: 0.35rem;
+}
+
+section[aria-labelledby="elementos"] li article {
+  height: 100%;
+  padding: 1rem;
+  background-color: rgba(243, 249, 255, 0.95);
+  border: 1px solid #d5e4f2;
+  border-radius: 0.7rem;
+}
+
+button {
+  padding: 0.65rem 1rem;
+  color: #ffffff;
+  background-color: #315f8c;
+  border: 1px solid #315f8c;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #204b76;
+}
+
+button:disabled {
+  color: #42566b;
+  background-color: #d9e4ee;
+  border-color: #c4d2df;
+  cursor: not-allowed;
+}
+
+.elemento-galeria[aria-pressed="true"] {
+  color: #173452;
+  background-color: #f0dfb4;
+  border-color: #cba75a;
+}
+
+#ficha-elemento,
+#tarjeta-personaje {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: rgba(232, 243, 255, 0.96);
+  border-left: 4px solid #cba75a;
+  border-radius: 0.5rem;
+}
+
+#opciones-reaccion {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -0.25rem;
+}
+
+#opciones-reaccion button {
+  margin: 0.25rem;
+}
+
+aside {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  background-color: rgba(232, 243, 255, 0.94);
+  border-left: 4px solid #cba75a;
+  border-radius: 0.4rem;
+}
+
+main > article > nav[aria-label="Continuar con la guía"] {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+main > article > nav[aria-label="Continuar con la guía"] a {
+  display: inline-block;
+  margin: 0.25rem 0.75rem 0.25rem 0;
+}
+
+form > div {
+  margin: 0 0 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  max-width: 36rem;
+  padding: 0.65rem;
+  color: #173452;
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid #9db9d4;
+  border-radius: 0.4rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border: 2px solid #ad3948;
+}
+
+small[id^="error-"] {
+  display: block;
+  color: #9d2938;
+}
+
+#mensaje-error {
+  color: #9d2938;
+}
+
+#mensaje-error:empty {
+  display: none;
+}
+
+footer {
+  padding: 1.25rem 5%;
+  background-color: rgba(225, 240, 255, 0.94);
+  border-top: 2px solid #bfd5ea;
+}
+
+footer a {
+  display: inline-block;
+  margin-right: 1rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #c49a43;
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  body {
+    background-attachment: scroll;
+    background-size: auto 112vh;
+  }
+
+  body > header {
+    padding: 1rem 4%;
+  }
+
+  body > header nav ul {
+    flex-direction: column;
+  }
+
+  body > header nav li {
+    margin: 0.15rem 0;
+  }
+
+  main {
+    width: 94%;
+    margin: 1rem auto;
+  }
+
+  main > section,
+  main > article {
+    padding: 1rem;
+  }
+
+  main > section[aria-labelledby="buscar-tema"] > article {
+    flex-basis: 100%;
+    margin: 0.35rem 0;
+  }
+
+  main > article > nav[aria-label="Continuar con la guía"] {
+    flex-direction: column;
+  }
+}
