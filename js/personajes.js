@@ -1,4 +1,4 @@
-const API_PERSONAJES = "https://genshin.jmp.blue/characters/all?lang=es";
+const API_PERSONAJES = "https://genshin.jmp.blue/characters";
 const formularioPersonaje = document.querySelector("#formulario-personaje");
 const busquedaPersonaje = document.querySelector("#nombre-busqueda");
 const filtroElemento = document.querySelector("#filtro-elemento");
@@ -6,6 +6,8 @@ const filtroArma = document.querySelector("#filtro-arma");
 const estadoApi = document.querySelector("#estado-api");
 const listaPersonajes = document.querySelector("#lista-personajes");
 const sinResultados = document.querySelector("#sin-resultados");
+const estadoFicha = document.querySelector("#estado-ficha");
+const detallePersonaje = document.querySelector("#detalle-personaje");
 
 let personajes = [];
 
@@ -31,12 +33,53 @@ function completarFiltro(select, campo, etiquetaInicial) {
   });
 }
 
-function crearFicha(personaje) {
+function crearTarjetaCatalogo(personaje) {
   const tarjeta = document.createElement("li");
-  tarjeta.className = "ficha-personaje";
+  tarjeta.className = "personaje-catalogo";
 
   const titulo = document.createElement("h3");
   titulo.textContent = personaje.name;
+
+  const resumen = document.createElement("p");
+  const elemento = personaje.vision || "Elemento no disponible";
+  const arma = personaje.weapon || "Arma no disponible";
+  resumen.textContent = `${elemento} · ${arma}`;
+
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.dataset.personajeId = personaje.id;
+  boton.textContent = "Ver ficha";
+
+  tarjeta.append(titulo, resumen, boton);
+  return tarjeta;
+}
+
+function mostrarPersonajes() {
+  const texto = busquedaPersonaje.value.trim().toLocaleLowerCase("es");
+  const elemento = filtroElemento.value;
+  const arma = filtroArma.value;
+  const encontrados = personajes.filter(function (personaje) {
+    const coincideNombre = personaje.name.toLocaleLowerCase("es").includes(texto);
+    const coincideElemento = !elemento || String(personaje.vision || "") === elemento;
+    const coincideArma = !arma || String(personaje.weapon || "") === arma;
+    return coincideNombre && coincideElemento && coincideArma;
+  });
+
+  listaPersonajes.replaceChildren();
+  encontrados.forEach(function (personaje) {
+    listaPersonajes.append(crearTarjetaCatalogo(personaje));
+  });
+
+  sinResultados.hidden = encontrados.length > 0;
+  estadoApi.textContent = `Se muestran ${encontrados.length} de ${personajes.length} personajes. Elegí “Ver ficha” para consultar uno.`;
+}
+
+function crearFicha(personaje) {
+  const tarjeta = document.createElement("article");
+  tarjeta.id = "tarjeta-personaje";
+
+  const titulo = document.createElement("h3");
+  titulo.textContent = personaje.name || "Personaje";
   tarjeta.append(titulo);
 
   const datos = document.createElement("dl");
@@ -61,24 +104,25 @@ function crearFicha(personaje) {
   return tarjeta;
 }
 
-function mostrarPersonajes() {
-  const texto = busquedaPersonaje.value.trim().toLocaleLowerCase("es");
-  const elemento = filtroElemento.value;
-  const arma = filtroArma.value;
-  const encontrados = personajes.filter(function (personaje) {
-    const coincideNombre = personaje.name.toLocaleLowerCase("es").includes(texto);
-    const coincideElemento = !elemento || String(personaje.vision || "") === elemento;
-    const coincideArma = !arma || String(personaje.weapon || "") === arma;
-    return coincideNombre && coincideElemento && coincideArma;
-  });
+async function consultarFicha(id, boton) {
+  estadoFicha.textContent = "Consultando la ficha...";
+  detallePersonaje.replaceChildren();
+  boton.disabled = true;
 
-  listaPersonajes.replaceChildren();
-  encontrados.forEach(function (personaje) {
-    listaPersonajes.append(crearFicha(personaje));
-  });
+  try {
+    const respuesta = await fetch(`${API_PERSONAJES}/${encodeURIComponent(id)}?lang=es`);
+    if (!respuesta.ok) {
+      throw new Error("No se pudo consultar la ficha.");
+    }
 
-  sinResultados.hidden = encontrados.length > 0;
-  estadoApi.textContent = `Se muestran ${encontrados.length} de ${personajes.length} personajes.`;
+    const personaje = await respuesta.json();
+    detallePersonaje.append(crearFicha(personaje));
+    estadoFicha.textContent = "Ficha cargada desde la API.";
+  } catch (error) {
+    estadoFicha.textContent = "No se pudo cargar esta ficha ahora. Revisá tu conexión e intentá nuevamente.";
+  } finally {
+    boton.disabled = false;
+  }
 }
 
 formularioPersonaje.addEventListener("submit", function (evento) {
@@ -90,20 +134,31 @@ busquedaPersonaje.addEventListener("input", mostrarPersonajes);
 filtroElemento.addEventListener("change", mostrarPersonajes);
 filtroArma.addEventListener("change", mostrarPersonajes);
 
+listaPersonajes.addEventListener("click", function (evento) {
+  const boton = evento.target.closest("button[data-personaje-id]");
+  if (boton) {
+    consultarFicha(boton.dataset.personajeId, boton);
+  }
+});
+
 async function cargarPersonajes() {
   try {
-    const respuesta = await fetch(API_PERSONAJES);
+    const respuesta = await fetch(`${API_PERSONAJES}/all?lang=es`);
     if (!respuesta.ok) {
       throw new Error("No se pudo consultar el catálogo.");
     }
 
     const datos = await respuesta.json();
     const lista = Array.isArray(datos)
-      ? datos
-      : Object.values(datos);
+      ? datos.map(function (personaje) {
+        return [personaje.id || personaje.name, personaje];
+      })
+      : Object.entries(datos);
 
-    personajes = lista.filter(function (personaje) {
-      return personaje && typeof personaje.name === "string";
+    personajes = lista.filter(function ([id, personaje]) {
+      return id && personaje && typeof personaje.name === "string";
+    }).map(function ([id, personaje]) {
+      return { ...personaje, id };
     }).sort(function (a, b) {
       return a.name.localeCompare(b.name, "es");
     });

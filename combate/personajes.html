@@ -88,8 +88,8 @@
       </section>
 
       <section class="archivo-personajes" aria-labelledby="catalogo">
-        <h2 id="catalogo">Explorá el catálogo de personajes</h2>
-        <p>Buscá por nombre o filtrá por elemento y tipo de arma. Elegí a alguien para conocer los datos básicos de su ficha.</p>
+        <h2 id="catalogo">Conocé a los personajes</h2>
+        <p>Recorré el catálogo para descubrir nombres. Podés buscar o filtrar por elemento y arma; cuando alguien te interese, elegí “Ver ficha”.</p>
         <form id="formulario-personaje" class="filtros-personajes" role="search">
           <div>
             <label for="nombre-busqueda">Nombre del personaje</label>
@@ -111,8 +111,13 @@
         </form>
 
         <p id="estado-api" role="status" aria-live="polite">Cargando el catálogo de personajes...</p>
-        <ul id="lista-personajes" class="lista-personajes" aria-label="Personajes disponibles"></ul>
+        <ul id="lista-personajes" class="lista-personajes" aria-label="Catálogo de personajes"></ul>
         <p id="sin-resultados" hidden>No hay personajes que coincidan con esos filtros.</p>
+        <section class="resultado-ficha" aria-labelledby="titulo-ficha">
+          <h2 id="titulo-ficha">Ficha del personaje</h2>
+          <p id="estado-ficha" role="status" aria-live="polite">Elegí un personaje del catálogo para consultar su ficha.</p>
+          <div id="detalle-personaje"></div>
+        </section>
         <p class="fuente-personajes">Los datos vienen de <a href="https://github.com/genshindev/api" target="_blank" rel="noopener noreferrer">genshin.dev API</a>, una API comunitaria no oficial. No consulta tu cuenta de juego y algunos campos pueden no estar traducidos al español.</p>
       </section>
 

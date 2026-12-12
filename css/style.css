@@ -2592,6 +2592,58 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
   list-style: none;
 }
 
+.pagina-catalogo-personajes .personaje-catalogo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.9rem;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #c9dbea;
+  border-top: 3px solid #cba75a;
+  border-radius: 0.4rem 0.8rem 0.8rem 0.8rem;
+}
+
+.pagina-catalogo-personajes .personaje-catalogo h3 {
+  margin: 0;
+  color: #173452;
+  font-size: 1.08rem;
+}
+
+.pagina-catalogo-personajes .personaje-catalogo p {
+  margin: 0;
+  color: #526c85;
+  font-size: 0.9rem;
+}
+
+.pagina-catalogo-personajes .personaje-catalogo button {
+  min-height: 2.4rem;
+  margin-top: auto;
+  padding: 0.45rem 0.8rem;
+  color: #173452;
+  background: #f0daa4;
+  border: 1px solid #cba75a;
+  border-radius: 0.35rem;
+  cursor: pointer;
+}
+
+.pagina-catalogo-personajes .personaje-catalogo button:hover {
+  background: #e7cf94;
+}
+
+.pagina-catalogo-personajes .personaje-catalogo button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.pagina-catalogo-personajes .resultado-ficha {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #c9dbea;
+}
+
 .pagina-catalogo-personajes .ficha-personaje {
   min-width: 0;
   margin: 0;
