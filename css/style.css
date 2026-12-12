@@ -3019,3 +3019,55 @@ h3 { font-size: 1.29rem; }
     min-height: 26rem;
   }
 }
+
+.pagina-equipos .recursos-equipos {
+  background: linear-gradient(135deg, rgba(240, 218, 164, 0.24), rgba(239, 247, 253, 0.92));
+}
+
+.pagina-equipos .tarjetas-recursos-equipos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.pagina-equipos .tarjetas-recursos-equipos article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #c9dbea;
+  border-top: 3px solid #cba75a;
+  border-radius: 0.35rem 0.75rem 0.75rem 0.75rem;
+}
+
+.pagina-equipos .tarjetas-recursos-equipos h3 {
+  margin: 0;
+  color: #234b70;
+}
+
+.pagina-equipos .tarjetas-recursos-equipos p {
+  flex: 1 1 auto;
+}
+
+.pagina-equipos .tarjetas-recursos-equipos a {
+  display: inline-block;
+  padding: 0.55rem 0.8rem;
+  color: #fffaf0;
+  background: #315f8c;
+  border: 1px solid #cba75a;
+  border-radius: 0.35rem;
+  text-decoration: none;
+}
+
+.pagina-equipos .tarjetas-recursos-equipos a:hover {
+  background: #204b76;
+}
+
+@media (max-width: 600px) {
+  .pagina-equipos .tarjetas-recursos-equipos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
