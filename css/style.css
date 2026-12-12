@@ -2,6 +2,13 @@
   box-sizing: border-box;
 }
 
+h1,
+h2,
+h3,
+body > header > a {
+  font-family: "Marcellus", serif;
+}
+
 body {
   margin: 0;
   color: #173452;
@@ -300,5 +307,197 @@ textarea:focus-visible {
 
   main > article > nav[aria-label="Continuar con la guía"] {
     flex-direction: column;
+  }
+}
+/* Menú principal con submenús desplegables */
+body > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+body > header > a {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+body > header h1 {
+  margin: 0;
+}
+
+body > header nav {
+  display: flex;
+  flex: 1 1 40rem;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+body > header nav > ul {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+body > header nav > ul > li {
+  position: relative;
+  margin: 0;
+}
+
+body > header nav a[aria-current="page"],
+body > header nav a[aria-current="location"],
+body > header nav .seccion-actual > .contenedor-opcion > a {
+  color: #173452;
+  background-color: #f0dfb4;
+  border-color: #cba75a;
+}
+
+body > header nav .contenedor-opcion {
+  display: flex;
+  align-items: stretch;
+}
+
+body > header nav .submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  min-width: 14rem;
+  padding: 0.35rem;
+  background-color: rgba(255, 255, 255, 0.98);
+  border: 1px solid #c7d9eb;
+  border-radius: 0.6rem;
+  box-shadow: 0 0.5rem 1.2rem rgba(23, 52, 82, 0.18);
+}
+
+body > header nav .tiene-submenu:hover > .submenu,
+body > header nav .tiene-submenu:focus-within > .submenu {
+  display: block;
+}
+
+body > header nav .submenu li {
+  margin: 0;
+}
+
+body > header nav .submenu a {
+  padding: 0.65rem 0.8rem;
+  white-space: nowrap;
+  border-color: transparent;
+  background-color: transparent;
+}
+
+body > header nav .submenu a:hover,
+body > header nav .submenu a[aria-current="page"] {
+  color: #173452;
+  background-color: #e8f3ff;
+  border-color: #cba75a;
+}
+
+body > header nav .boton-submenu,
+#boton-menu {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  body > header {
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  #boton-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    width: 2.8rem;
+    height: 2.8rem;
+    margin-left: auto;
+    padding: 0.55rem;
+    background-color: #315f8c;
+  }
+
+  #boton-menu span {
+    display: block;
+    width: 1.45rem;
+    height: 2px;
+    background-color: #ffffff;
+  }
+
+  body > header nav {
+    display: none;
+    flex: 0 0 100%;
+    width: 100%;
+    margin-top: 0.35rem;
+  }
+
+  body > header nav.menu-abierto {
+    display: block;
+  }
+
+  body > header nav > ul {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  body > header nav > ul > li {
+    width: 100%;
+  }
+
+  body > header nav .contenedor-opcion > a {
+    flex: 1;
+  }
+
+  body > header nav .boton-submenu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.8rem;
+    padding: 0.4rem;
+    color: #1e4d79;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-color: #c7d9eb;
+  }
+
+  body > header nav .submenu {
+    position: static;
+    min-width: 0;
+    margin-top: 0.25rem;
+    padding: 0.25rem;
+    box-shadow: none;
+  }
+
+  body > header nav .tiene-submenu:hover > .submenu {
+    display: none;
+  }
+
+  body > header nav .submenu.submenu-abierto,
+  body > header nav .tiene-submenu:focus-within > .submenu {
+    display: block;
+  }
+}
+body > header nav .tiene-submenu > .contenedor-opcion > a::after {
+  content: " ▾";
+  color: #8b6b2e;
+}
+
+@media (max-width: 700px) {
+  body > header nav .tiene-submenu > .contenedor-opcion > a::after {
+    content: none;
+  }
+
+  body > header nav .tiene-submenu:focus-within > .submenu {
+    display: none;
+  }
+
+  body > header nav .tiene-submenu > .submenu.submenu-abierto,
+  body > header nav .tiene-submenu:focus-within > .submenu.submenu-abierto {
+    display: block;
   }
 }

@@ -4,23 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Teyvat desde cero | Guía para empezar</title>
-  <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header>
     <a href="index.html">Teyvat desde cero</a>
 
-    <nav aria-label="Navegación principal">
-      <ul>
-        <li><a href="index.html" aria-current="page">Inicio</a></li>
-        <li><a href="empezar/antes-de-jugar.html">Empezar</a></li>
-        <li><a href="explorar/moverse-por-teyvat.html">Explorar</a></li>
-        <li><a href="combate/elementos-y-reacciones.html">Combate</a></li>
-        <li><a href="practicar/desafio-elemental.html">Practicar</a></li>
-        <li><a href="creditos.html">Créditos</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
-      </ul>
-    </nav>
+      <button id="boton-menu" class="boton-menu" type="button" aria-label="Abrir menú principal" aria-expanded="false" aria-controls="menu-principal">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <nav id="menu-principal" aria-label="Navegación principal">
+    <ul>
+      <li class="opcion-menu seccion-actual"><a href="index.html" aria-current="page">Inicio</a></li>
+      <li class="opcion-menu tiene-submenu ">
+        <div class="contenedor-opcion">
+          <a href="empezar/antes-de-jugar.html" >Empezar</a>
+          <button type="button" class="boton-submenu" aria-label="Mostrar opciones de Empezar" aria-expanded="false" aria-controls="submenu-empezar">&#9662;</button>
+        </div>
+        <ul class="submenu" id="submenu-empezar">
+          <li><a href="empezar/antes-de-jugar.html" >Antes de jugar</a></li>
+          <li><a href="empezar/primeras-horas.html" >Primeras horas</a></li>
+          <li><a href="empezar/progreso-y-rutina.html" >Progreso y rutina</a></li>
+        </ul>
+      </li>
+      <li class="opcion-menu tiene-submenu ">
+        <div class="contenedor-opcion">
+          <a href="explorar/moverse-por-teyvat.html" >Explorar</a>
+          <button type="button" class="boton-submenu" aria-label="Mostrar opciones de Explorar" aria-expanded="false" aria-controls="submenu-explorar">&#9662;</button>
+        </div>
+        <ul class="submenu" id="submenu-explorar">
+          <li><a href="explorar/moverse-por-teyvat.html" >Moverse por Teyvat</a></li>
+          <li><a href="explorar/recoleccion-y-materiales.html" >Recolección y materiales</a></li>
+        </ul>
+      </li>
+      <li class="opcion-menu tiene-submenu ">
+        <div class="contenedor-opcion">
+          <a href="combate/elementos-y-reacciones.html" >Combate</a>
+          <button type="button" class="boton-submenu" aria-label="Mostrar opciones de Combate" aria-expanded="false" aria-controls="submenu-combate">&#9662;</button>
+        </div>
+        <ul class="submenu" id="submenu-combate">
+          <li><a href="combate/elementos-y-reacciones.html" >Elementos y reacciones</a></li>
+          <li><a href="combate/roles-y-equipos.html" >Roles y equipos</a></li>
+          <li><a href="combate/personajes.html" >Personajes</a></li>
+        </ul>
+      </li>
+      <li class="opcion-menu"><a href="practicar/desafio-elemental.html" >Practicar</a></li>
+      <li class="opcion-menu"><a href="contacto.html" >Contacto</a></li>
+      <li class="opcion-menu"><a href="creditos.html" >Créditos</a></li>
+    </ul>
+  </nav>
   </header>
 
   <main>
@@ -86,5 +123,6 @@
     <a href="contacto.html">Contacto</a>
     <a href="creditos.html">Créditos</a>
   </footer>
+  <script src="js/menu.js"></script>
 </body>
 </html>
