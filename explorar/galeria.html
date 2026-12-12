@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de Teyvat | Teyvat desde cero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html">Teyvat desde cero</a>
+    <button id="boton-menu" class="boton-menu" type="button" aria-label="Abrir menú principal" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Navegación principal">
+      <ul>
+        <li class="opcion-menu"><a href="../index.html">Inicio</a></li>
+        <li class="opcion-menu tiene-submenu">
+          <div class="contenedor-opcion">
+            <a href="../empezar/antes-de-jugar.html">Empezar</a>
+            <button type="button" class="boton-submenu" aria-label="Mostrar opciones de Empezar" aria-expanded="false" aria-controls="submenu-empezar">&#9662;</button>
+          </div>
+          <ul class="submenu" id="submenu-empezar">
+            <li><a href="../empezar/antes-de-jugar.html">Antes de jugar</a></li>
+            <li><a href="../empezar/primeras-horas.html">Primeras horas</a></li>
+            <li><a href="../empezar/progreso-y-rutina.html">Progreso y rutina</a></li>
+          </ul>
+        </li>
+        <li class="opcion-menu tiene-submenu seccion-actual">
+          <div class="contenedor-opcion">
+            <a href="moverse-por-teyvat.html" aria-current="location">Explorar</a>
+            <button type="button" class="boton-submenu" aria-label="Mostrar opciones de Explorar" aria-expanded="false" aria-controls="submenu-explorar">&#9662;</button>
+          </div>
+          <ul class="submenu" id="submenu-explorar">
+            <li><a href="moverse-por-teyvat.html">Moverse por Teyvat</a></li>
+            <li><a href="recoleccion-y-materiales.html">Recolección y materiales</a></li>
+            <li><a href="galeria.html" aria-current="page">Galería de Teyvat</a></li>
+          </ul>
+        </li>
+        <li class="opcion-menu tiene-submenu">
+          <div class="contenedor-opcion">
+            <a href="../combate/elementos-y-reacciones.html">Combate</a>
+            <button type="button" class="boton-submenu" aria-label="Mostrar opciones de Combate" aria-expanded="false" aria-controls="submenu-combate">&#9662;</button>
+          </div>
+          <ul class="submenu" id="submenu-combate">
+            <li><a href="../combate/elementos-y-reacciones.html">Elementos y reacciones</a></li>
+            <li><a href="../combate/roles-y-equipos.html">Roles y equipos</a></li>
+            <li><a href="../combate/personajes.html">Personajes</a></li>
+          </ul>
+        </li>
+        <li class="opcion-menu"><a href="../practicar/desafio-elemental.html">Practicar</a></li>
+        <li class="opcion-menu"><a href="../contacto.html">Contacto</a></li>
+        <li class="opcion-menu"><a href="../creditos.html">Créditos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="pagina-guia">
+    <nav aria-label="Ruta de navegación">
+      <a href="../index.html">Inicio</a> / <span>Explorar</span> / <span>Galería de Teyvat</span>
+    </nav>
+
+    <article>
+      <header>
+        <h1>Galería de Teyvat</h1>
+        <p>Recorré visualmente las naciones y los lugares importantes del mundo de Genshin Impact.</p>
+      </header>
+
+      <section aria-labelledby="lugares-teyvat">
+        <h2 id="lugares-teyvat">Naciones y lugares</h2>
+        <p>Filtrá las imágenes por nación y seleccioná una para verla ampliada.</p>
+        <div class="filtros-galeria" role="group" aria-label="Filtrar imágenes por nación">
+          <button type="button" class="filtro-galeria" data-filtro="todas" aria-pressed="true">Todas</button>
+          <button type="button" class="filtro-galeria" data-filtro="mondstadt" aria-pressed="false">Mondstadt</button>
+          <button type="button" class="filtro-galeria" data-filtro="liyue" aria-pressed="false">Liyue</button>
+          <button type="button" class="filtro-galeria" data-filtro="inazuma" aria-pressed="false">Inazuma</button>
+          <button type="button" class="filtro-galeria" data-filtro="sumeru" aria-pressed="false">Sumeru</button>
+          <button type="button" class="filtro-galeria" data-filtro="fontaine" aria-pressed="false">Fontaine</button>
+          <button type="button" class="filtro-galeria" data-filtro="natlan" aria-pressed="false">Natlan</button>
+          <button type="button" class="filtro-galeria" data-filtro="nodkrai" aria-pressed="false">Nod-Krai</button>
+          <button type="button" class="filtro-galeria" data-filtro="snezhnaya" aria-pressed="false">Snezhnaya</button>
+        </div>
+        <div class="galeria-teyvat" id="galeria-teyvat">
+          <figure class="postal-teyvat" data-nacion="mondstadt"><button class="boton-postal" type="button" data-titulo="Mondstadt — vista 1" aria-label="Ampliar imagen de Mondstadt, vista 1"><img src="../img/monstardt.png" alt="Vista 1 de Mondstadt" loading="lazy"></button><figcaption>Mondstadt <span>Vista 1</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="mondstadt"><button class="boton-postal" type="button" data-titulo="Mondstadt — vista 2" aria-label="Ampliar imagen de Mondstadt, vista 2"><img src="../img/monstardt2.png" alt="Vista 2 de Mondstadt" loading="lazy"></button><figcaption>Mondstadt <span>Vista 2</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="mondstadt"><button class="boton-postal" type="button" data-titulo="Mondstadt — vista 3" aria-label="Ampliar imagen de Mondstadt, vista 3"><img src="../img/monstardt3.png" alt="Vista 3 de Mondstadt" loading="lazy"></button><figcaption>Mondstadt <span>Vista 3</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="mondstadt"><button class="boton-postal" type="button" data-titulo="Mondstadt — vista 4" aria-label="Ampliar imagen de Mondstadt, vista 4"><img src="../img/monstardt4.png" alt="Vista 4 de Mondstadt" loading="lazy"></button><figcaption>Mondstadt <span>Vista 4</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="liyue"><button class="boton-postal" type="button" data-titulo="Liyue — vista 1" aria-label="Ampliar imagen de Liyue, vista 1"><img src="../img/liyue.png" alt="Vista 1 de Liyue" loading="lazy"></button><figcaption>Liyue <span>Vista 1</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="liyue"><button class="boton-postal" type="button" data-titulo="Liyue — vista 2" aria-label="Ampliar imagen de Liyue, vista 2"><img src="../img/liyue2.png" alt="Vista 2 de Liyue" loading="lazy"></button><figcaption>Liyue <span>Vista 2</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="liyue"><button class="boton-postal" type="button" data-titulo="Liyue — vista 3" aria-label="Ampliar imagen de Liyue, vista 3"><img src="../img/liyue3.png" alt="Vista 3 de Liyue" loading="lazy"></button><figcaption>Liyue <span>Vista 3</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="liyue"><button class="boton-postal" type="button" data-titulo="Liyue — vista 4" aria-label="Ampliar imagen de Liyue, vista 4"><img src="../img/liyue4.png" alt="Vista 4 de Liyue" loading="lazy"></button><figcaption>Liyue <span>Vista 4</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="inazuma"><button class="boton-postal" type="button" data-titulo="Inazuma — vista 1" aria-label="Ampliar imagen de Inazuma, vista 1"><img src="../img/inazuma.jpg" alt="Vista 1 de Inazuma" loading="lazy"></button><figcaption>Inazuma <span>Vista 1</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="inazuma"><button class="boton-postal" type="button" data-titulo="Inazuma — vista 2" aria-label="Ampliar imagen de Inazuma, vista 2"><img src="../img/inazuma2.jpg" alt="Vista 2 de Inazuma" loading="lazy"></button><figcaption>Inazuma <span>Vista 2</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="inazuma"><button class="boton-postal" type="button" data-titulo="Inazuma — vista 3" aria-label="Ampliar imagen de Inazuma, vista 3"><img src="../img/inazuma3.jpg" alt="Vista 3 de Inazuma" loading="lazy"></button><figcaption>Inazuma <span>Vista 3</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="inazuma"><button class="boton-postal" type="button" data-titulo="Inazuma — vista 4" aria-label="Ampliar imagen de Inazuma, vista 4"><img src="../img/inazuma4.jpeg" alt="Vista 4 de Inazuma" loading="lazy"></button><figcaption>Inazuma <span>Vista 4</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="sumeru"><button class="boton-postal" type="button" data-titulo="Sumeru — vista 1" aria-label="Ampliar imagen de Sumeru, vista 1"><img src="../img/sumeru.jpg" alt="Vista 1 de Sumeru" loading="lazy"></button><figcaption>Sumeru <span>Vista 1</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="sumeru"><button class="boton-postal" type="button" data-titulo="Sumeru — vista 2" aria-label="Ampliar imagen de Sumeru, vista 2"><img src="../img/sumeru2.jpg" alt="Vista 2 de Sumeru" loading="lazy"></button><figcaption>Sumeru <span>Vista 2</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="sumeru"><button class="boton-postal" type="button" data-titulo="Sumeru — vista 3" aria-label="Ampliar imagen de Sumeru, vista 3"><img src="../img/sumeru3.jpg" alt="Vista 3 de Sumeru" loading="lazy"></button><figcaption>Sumeru <span>Vista 3</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="sumeru"><button class="boton-postal" type="button" data-titulo="Sumeru — vista 4" aria-label="Ampliar imagen de Sumeru, vista 4"><img src="../img/sumeru4.png" alt="Vista 4 de Sumeru" loading="lazy"></button><figcaption>Sumeru <span>Vista 4</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="fontaine"><button class="boton-postal" type="button" data-titulo="Fontaine — vista 1" aria-label="Ampliar imagen de Fontaine, vista 1"><img src="../img/fontaine.png" alt="Vista 1 de Fontaine" loading="lazy"></button><figcaption>Fontaine <span>Vista 1</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="fontaine"><button class="boton-postal" type="button" data-titulo="Fontaine — vista 2" aria-label="Ampliar imagen de Fontaine, vista 2"><img src="../img/fontaine2.png" alt="Vista 2 de Fontaine" loading="lazy"></button><figcaption>Fontaine <span>Vista 2</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="fontaine"><button class="boton-postal" type="button" data-titulo="Fontaine — vista 3" aria-label="Ampliar imagen de Fontaine, vista 3"><img src="../img/fontaine3.jpg" alt="Vista 3 de Fontaine" loading="lazy"></button><figcaption>Fontaine <span>Vista 3</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="fontaine"><button class="boton-postal" type="button" data-titulo="Fontaine — vista 4" aria-label="Ampliar imagen de Fontaine, vista 4"><img src="../img/fontaine4.jpg" alt="Vista 4 de Fontaine" loading="lazy"></button><figcaption>Fontaine <span>Vista 4</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="natlan"><button class="boton-postal" type="button" data-titulo="Natlan — vista 1" aria-label="Ampliar imagen de Natlan, vista 1"><img src="../img/natlan.jpg" alt="Vista 1 de Natlan" loading="lazy"></button><figcaption>Natlan <span>Vista 1</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="natlan"><button class="boton-postal" type="button" data-titulo="Natlan — vista 2" aria-label="Ampliar imagen de Natlan, vista 2"><img src="../img/natlan2.png" alt="Vista 2 de Natlan" loading="lazy"></button><figcaption>Natlan <span>Vista 2</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="natlan"><button class="boton-postal" type="button" data-titulo="Natlan — vista 3" aria-label="Ampliar imagen de Natlan, vista 3"><img src="../img/natlan3.jpg" alt="Vista 3 de Natlan" loading="lazy"></button><figcaption>Natlan <span>Vista 3</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="natlan"><button class="boton-postal" type="button" data-titulo="Natlan — vista 4" aria-label="Ampliar imagen de Natlan, vista 4"><img src="../img/natlan4.jpg" alt="Vista 4 de Natlan" loading="lazy"></button><figcaption>Natlan <span>Vista 4</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="nodkrai"><button class="boton-postal" type="button" data-titulo="Nod-Krai — vista 1" aria-label="Ampliar imagen de Nod-Krai, vista 1"><img src="../img/nodkrai.jpg" alt="Vista 1 de Nod-Krai" loading="lazy"></button><figcaption>Nod-Krai <span>Vista 1</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="nodkrai"><button class="boton-postal" type="button" data-titulo="Nod-Krai — vista 2" aria-label="Ampliar imagen de Nod-Krai, vista 2"><img src="../img/nodkrai2.jpg" alt="Vista 2 de Nod-Krai" loading="lazy"></button><figcaption>Nod-Krai <span>Vista 2</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="nodkrai"><button class="boton-postal" type="button" data-titulo="Nod-Krai — vista 3" aria-label="Ampliar imagen de Nod-Krai, vista 3"><img src="../img/nodkrai3.jpg" alt="Vista 3 de Nod-Krai" loading="lazy"></button><figcaption>Nod-Krai <span>Vista 3</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="nodkrai"><button class="boton-postal" type="button" data-titulo="Nod-Krai — vista 4" aria-label="Ampliar imagen de Nod-Krai, vista 4"><img src="../img/nodkrai4.jpg" alt="Vista 4 de Nod-Krai" loading="lazy"></button><figcaption>Nod-Krai <span>Vista 4</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="snezhnaya"><button class="boton-postal" type="button" data-titulo="Snezhnaya — vista 1" aria-label="Ampliar imagen de Snezhnaya, vista 1"><img src="../img/snezhnaya.png" alt="Vista 1 de Snezhnaya" loading="lazy"></button><figcaption>Snezhnaya <span>Vista 1</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="snezhnaya"><button class="boton-postal" type="button" data-titulo="Snezhnaya — vista 2" aria-label="Ampliar imagen de Snezhnaya, vista 2"><img src="../img/snezhnaya2.jpg" alt="Vista 2 de Snezhnaya" loading="lazy"></button><figcaption>Snezhnaya <span>Vista 2</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="snezhnaya"><button class="boton-postal" type="button" data-titulo="Snezhnaya — vista 3" aria-label="Ampliar imagen de Snezhnaya, vista 3"><img src="../img/snezhnaya3.jpg" alt="Vista 3 de Snezhnaya" loading="lazy"></button><figcaption>Snezhnaya <span>Vista 3</span></figcaption></figure>
+          <figure class="postal-teyvat" data-nacion="snezhnaya"><button class="boton-postal" type="button" data-titulo="Snezhnaya — vista 4" aria-label="Ampliar imagen de Snezhnaya, vista 4"><img src="../img/snezhnaya4.jpg" alt="Vista 4 de Snezhnaya" loading="lazy"></button><figcaption>Snezhnaya <span>Vista 4</span></figcaption></figure>
+        </div>
+      </section>
+
+      <dialog class="visor-galeria" id="visor-galeria" aria-labelledby="titulo-visor">
+        <div class="visor-galeria-cabecera">
+          <h2 id="titulo-visor"></h2>
+          <button type="button" id="cerrar-visor" aria-label="Cerrar imagen ampliada">Cerrar</button>
+        </div>
+        <img id="imagen-ampliada" src="" alt="">
+        <div class="visor-galeria-controles" aria-label="Navegación de imágenes">
+          <button type="button" id="postal-anterior">← Anterior</button>
+          <span id="contador-postales" aria-live="polite"></span>
+          <button type="button" id="postal-siguiente">Siguiente →</button>
+        </div>
+      </dialog>
+
+      <nav aria-label="Continuar con la guía">
+        <a href="moverse-por-teyvat.html">Moverse por Teyvat</a>
+        <a href="recoleccion-y-materiales.html">Recolección y materiales</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p class="texto-pie"><strong>Teyvat desde cero</strong><br><span>Guía para empezar en Teyvat, sin spoilers.</span></p>
+    <nav aria-label="Navegación del pie">
+      <a href="../contacto.html">Contacto</a>
+      <a href="../creditos.html">Créditos</a>
+    </nav>
+  </footer>
+  <script src="../js/menu.js"></script>
+  <script src="../js/galeria-teyvat.js"></script>
+</body>
+</html>
