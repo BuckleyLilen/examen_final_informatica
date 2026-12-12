@@ -86,12 +86,37 @@ const puntajeMostrado = document.getElementById("puntaje");
 const botonSiguiente = document.getElementById("siguiente-pregunta");
 const listaOpciones = document.getElementById("opciones-reaccion");
 const pistaElemental = document.getElementById("pista-elemental");
+const figuraReaccion = document.getElementById("imagen-reaccion");
+const ilustracionReaccion = document.getElementById("ilustracion-reaccion");
+const nombreReaccion = document.getElementById("nombre-reaccion");
 
 let preguntaActual = 0;
 let preguntasDeLaPartida = mezclarElementos(preguntas);
 let puntaje = 0;
 let respondida = false;
 let desafioTerminado = false;
+
+function obtenerReaccion(pregunta) {
+  const reaccionesPorCombinacion = {
+    "Hydro + Cryo": "Congelación",
+    "Pyro + Hydro": "Vaporización",
+    "Dendro + Hydro": "Florecimiento"
+  };
+  return reaccionesPorCombinacion[pregunta.correcta] || pregunta.correcta;
+}
+
+function mostrarImagenReaccion(pregunta) {
+  const reaccion = obtenerReaccion(pregunta);
+  const imagenes = {
+    "Congelación": "../img/congelacion.jpg",
+    "Vaporización": "../img/vaporización.jpg",
+    "Florecimiento": "../img/florecimiento.jpg"
+  };
+  ilustracionReaccion.src = imagenes[reaccion];
+  ilustracionReaccion.alt = `Ilustración de la reacción ${reaccion.toLowerCase()}`;
+  nombreReaccion.textContent = `Reacción: ${reaccion}`;
+  figuraReaccion.hidden = false;
+}
 
 function mostrarPregunta() {
   const pregunta = preguntasDeLaPartida[preguntaActual];
@@ -100,6 +125,7 @@ function mostrarPregunta() {
   combinacionElemental.textContent = pregunta.consigna;
   pistaElemental.textContent = pregunta.pista;
   mensajeRespuesta.textContent = "";
+  figuraReaccion.hidden = true;
   botonSiguiente.disabled = true;
   botonSiguiente.textContent = "Siguiente pregunta";
   respondida = false;
@@ -136,6 +162,7 @@ opcionesReaccion.forEach(function (boton) {
       mensajeRespuesta.textContent = `Todavía no. La respuesta correcta es ${pregunta.correcta}. ${pregunta.explicacion}`;
     }
 
+    mostrarImagenReaccion(pregunta);
     botonSiguiente.disabled = false;
     if (preguntaActual === preguntasDeLaPartida.length - 1) {
       botonSiguiente.textContent = "Ver resultado";

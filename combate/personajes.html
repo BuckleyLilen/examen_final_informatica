@@ -61,7 +61,7 @@
   </nav>
   </header>
 
-  <main class="pagina-guia">
+  <main class="pagina-guia pagina-catalogo-personajes">
     <nav aria-label="Ruta de navegación">
       <a href="../index.html">Inicio</a> / <span>Combate</span> / <span>Personajes</span>
     </nav>
@@ -76,7 +76,7 @@
         </div>
       </header>
 
-      <section aria-labelledby="leer-ficha">
+      <section class="guia-ficha" aria-labelledby="leer-ficha">
         <h2 id="leer-ficha">Cómo leer una ficha</h2>
         <ul>
           <li><strong>Elemento:</strong> ayuda a entender qué reacciones puede aportar.</li>
@@ -86,34 +86,33 @@
         <p>Para elegir a quién usar, también importa si te gusta su estilo de juego. Podés repasar <a href="roles-y-equipos.html">roles y equipos</a> antes de decidir.</p>
       </section>
 
-      <section aria-labelledby="catalogo">
-        <h2 id="catalogo">Consultá datos de personajes</h2>
-        <p>Ingresá el identificador del personaje en minúsculas; si tiene más de una palabra, separalas con guiones. Por ejemplo: <strong>raiden-shogun</strong>.</p>
-        <form id="formulario-personaje">
+      <section class="archivo-personajes" aria-labelledby="catalogo">
+        <h2 id="catalogo">Explorá el catálogo de personajes</h2>
+        <p>Buscá por nombre o filtrá por elemento y tipo de arma. Elegí a alguien para conocer los datos básicos de su ficha.</p>
+        <form id="formulario-personaje" class="filtros-personajes" role="search">
           <div>
-            <label for="nombre-busqueda">Identificador del personaje</label>
-            <input type="search" id="nombre-busqueda" name="personaje" pattern="[A-Za-z0-9-]+" title="Usá letras, números y guiones" required>
+            <label for="nombre-busqueda">Nombre del personaje</label>
+            <input type="search" id="nombre-busqueda" name="personaje" placeholder="Escribí un nombre" autocomplete="off">
           </div>
-          <button type="submit">Buscar personaje</button>
+          <div>
+            <label for="filtro-elemento">Elemento</label>
+            <select id="filtro-elemento" name="elemento">
+              <option value="">Todos</option>
+            </select>
+          </div>
+          <div>
+            <label for="filtro-arma">Arma</label>
+            <select id="filtro-arma" name="arma">
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <button type="submit">Aplicar filtros</button>
         </form>
 
-        <p id="estado-api" role="status" aria-live="polite">La búsqueda consulta datos públicos de personajes.</p>
-
-        <article id="tarjeta-personaje" aria-live="polite" hidden>
-          <h3 id="nombre-personaje"></h3>
-          <dl>
-            <dt>Elemento</dt>
-            <dd id="elemento-personaje"></dd>
-            <dt>Arma</dt>
-            <dd id="arma-personaje"></dd>
-            <dt>Nación</dt>
-            <dd id="nacion-personaje"></dd>
-            <dt>Rareza</dt>
-            <dd id="rareza-personaje"></dd>
-          </dl>
-        </article>
-
-        <p>La fuente elegida es <a href="https://github.com/genshindev/api" target="_blank" rel="noopener noreferrer">genshin.dev API</a>, un proyecto comunitario no oficial. Su servicio entrega datos estáticos del juego y no consulta tu cuenta. Algunos campos pueden no estar traducidos al español.</p>
+        <p id="estado-api" role="status" aria-live="polite">Cargando el catálogo de personajes...</p>
+        <ul id="lista-personajes" class="lista-personajes" aria-label="Personajes disponibles"></ul>
+        <p id="sin-resultados" hidden>No hay personajes que coincidan con esos filtros.</p>
+        <p class="fuente-personajes">Los datos vienen de <a href="https://github.com/genshindev/api" target="_blank" rel="noopener noreferrer">genshin.dev API</a>, una API comunitaria no oficial. No consulta tu cuenta de juego y algunos campos pueden no estar traducidos al español.</p>
       </section>
 
       <aside>

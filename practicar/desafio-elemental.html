@@ -62,7 +62,7 @@
   </nav>
   </header>
 
-  <main class="pagina-guia">
+  <main class="pagina-guia pagina-desafio-elemental">
     <nav aria-label="Ruta de navegación">
       <a href="../index.html">Inicio</a> / <span>Practicar</span> / <span>Desafío elemental</span>
     </nav>
@@ -77,7 +77,7 @@
         </div>
       </header>
 
-      <section aria-labelledby="reglas">
+      <section class="reglas-desafio" aria-labelledby="reglas">
         <h2 id="reglas">Cómo jugar</h2>
         <ol>
           <li>Leé la combinación de elementos.</li>
@@ -87,7 +87,7 @@
         <p>El desafío es para practicar, no para medir cuánto sabés. Podés volver a <a href="../combate/elementos-y-reacciones.html">la guía de elementos y reacciones</a> cuando quieras.</p>
       </section>
 
-      <section aria-labelledby="pregunta">
+      <section class="panel-juego" aria-labelledby="pregunta">
         <h2 id="pregunta">Respondé la consigna</h2>
         <p id="progreso-pregunta">Pregunta 1 de 9</p>
         <p id="combinacion-elemental"><strong>Hydro + Cryo</strong></p>
@@ -99,11 +99,15 @@
         </div>
 
         <p id="mensaje-respuesta" aria-live="polite"></p>
+        <figure id="imagen-reaccion" class="imagen-reaccion" hidden>
+          <img id="ilustracion-reaccion" src="" alt="">
+          <figcaption id="nombre-reaccion"></figcaption>
+        </figure>
         <p>Puntaje: <span id="puntaje">0</span></p>
         <button type="button" id="siguiente-pregunta" disabled>Siguiente pregunta</button>
       </section>
 
-      <aside>
+      <aside class="pista-desafio">
         <h2>Una pista</h2>
         <p id="pista-elemental">Hydro y Cryo pueden dejar a un enemigo inmóvil por un tiempo.</p>
       </aside>
