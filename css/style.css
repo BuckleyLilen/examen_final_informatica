@@ -16,7 +16,7 @@ body {
   background-image: url("../img/fondo.jpeg");
   background-position: center;
   background-repeat: no-repeat;
-  background-size: auto 112%;
+  background-size: cover;
   background-attachment: fixed;
 }
 
@@ -275,7 +275,7 @@ textarea:focus-visible {
 @media (max-width: 700px) {
   body {
     background-attachment: scroll;
-    background-size: auto 112vh;
+    background-size: cover;
   }
 
   body > header {
@@ -630,4 +630,39 @@ body > header {
   top: 0;
   z-index: 100;
   box-shadow: 0 0.25rem 0.8rem rgba(23, 52, 82, 0.12);
+}
+/* Pie de página */
+body > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 2px solid #cba75a;
+}
+
+body > footer .texto-pie {
+  margin: 0;
+}
+
+body > footer nav a {
+  color: #1e4d79;
+  text-decoration: none;
+}
+
+body > footer nav a + a {
+  margin-left: 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid #8ca9c5;
+}
+
+body > footer nav a:hover {
+  color: #8b6b2e;
+}
+
+@media (max-width: 700px) {
+  body > footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
