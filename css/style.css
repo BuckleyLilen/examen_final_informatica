@@ -1961,3 +1961,135 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
     grid-row: auto;
   }
 }
+
+/* Recoleccion y materiales como inventario */
+.pagina-materiales .catalogo-materiales {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 0 1.4rem;
+  align-items: center;
+}
+
+.pagina-materiales .catalogo-materiales h2 {
+  grid-column: 1 / -1;
+}
+
+.pagina-materiales .catalogo-materiales .imagen-guia-seccion {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 0.3rem 0.9rem 0.9rem 0.9rem;
+}
+
+.pagina-materiales .catalogo-materiales .imagen-guia-seccion img {
+  max-height: 24rem;
+  object-fit: contain;
+}
+
+.pagina-materiales .bandeja-materiales {
+  display: grid;
+  grid-column: 2;
+  grid-row: 2;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.pagina-materiales .ficha-material {
+  position: relative;
+  padding: 0.8rem 0.9rem 0.85rem 3.4rem;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.91), rgba(225, 239, 251, 0.83));
+  border: 1px solid #c9dbea;
+  border-left: 3px solid #cba75a;
+  border-radius: 0.25rem 0.65rem 0.65rem 0.65rem;
+}
+
+.pagina-materiales .ficha-material dt {
+  margin: 0 0 0.2rem;
+  color: #204b76;
+  font-family: "Marcellus", serif;
+  font-size: 1.1rem;
+}
+
+.pagina-materiales .ficha-material dd {
+  margin: 0;
+  color: #31506d;
+  font-size: 0.98rem;
+}
+
+.pagina-materiales .numero-slot {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.65rem;
+  color: #9a7736;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pagina-materiales .uso-materiales {
+  background: linear-gradient(135deg, rgba(229, 241, 251, 0.94), rgba(247, 250, 253, 0.88));
+}
+
+.pagina-materiales .usos-lista-materiales {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  padding: 0;
+  margin: 0.8rem 0 1rem;
+  list-style: none;
+}
+
+.pagina-materiales .usos-lista-materiales li {
+  padding: 0.65rem 0.7rem;
+  color: #204b76;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom: 2px solid #cba75a;
+  border-radius: 0.35rem;
+  font-weight: 700;
+}
+
+.pagina-materiales .metodo-materiales ol {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: busqueda-material;
+}
+
+.pagina-materiales .metodo-materiales ol li {
+  position: relative;
+  min-height: 0;
+  padding: 0.75rem 0.75rem 0.75rem 3.2rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(203, 167, 90, 0.48);
+  border-radius: 0;
+  counter-increment: busqueda-material;
+}
+
+.pagina-materiales .metodo-materiales ol li::before {
+  top: 0.55rem;
+  left: 0.4rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  content: counter(busqueda-material);
+}
+
+@media (max-width: 700px) {
+  .pagina-materiales .catalogo-materiales {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagina-materiales .catalogo-materiales .imagen-guia-seccion,
+  .pagina-materiales .bandeja-materiales {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .pagina-materiales .usos-lista-materiales {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

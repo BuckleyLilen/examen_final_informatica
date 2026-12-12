@@ -61,7 +61,7 @@
   </nav>
   </header>
 
-  <main class="pagina-guia">
+  <main class="pagina-guia pagina-materiales">
     <nav aria-label="Ruta de navegación">
       <a href="../index.html">Inicio</a> / <span>Explorar</span> / <span>Recolección y materiales</span>
     </nav>
@@ -76,31 +76,42 @@
         </div>
       </header>
 
-      <section aria-labelledby="tipos">
+      <section class="catalogo-materiales" aria-labelledby="tipos">
         <h2 id="tipos">¿De dónde salen los materiales?</h2>
         <figure class="imagen-guia imagen-guia-seccion">
           <img src="../img/materiales.jpg" alt="Objetos y efectos de recompensa dentro de Genshin Impact" loading="lazy">
           <figcaption>Las actividades del juego pueden ofrecer distintas recompensas y materiales.</figcaption>
         </figure>
-        <dl>
-          <dt>Recursos del entorno</dt>
-          <dd>Plantas, minerales y otros objetos que podés recoger mientras explorás.</dd>
-
-          <dt>Enemigos</dt>
-          <dd>Algunos dejan objetos al ser derrotados. Si buscás uno en particular, el Manual del Aventurero puede ayudarte a ubicar enemigos y consultar sus posibles recompensas.</dd>
-
-          <dt>Desafíos y dominios</dt>
-          <dd>Algunas actividades ofrecen materiales como recompensa. Revisá qué entrega cada una antes de decidir si querés hacerla.</dd>
+        <dl class="bandeja-materiales">
+          <div class="ficha-material">
+            <dt><span class="numero-slot" aria-hidden="true">01</span>Recursos del entorno</dt>
+            <dd>Plantas, minerales y otros objetos que podés recoger mientras explorás.</dd>
+          </div>
+          <div class="ficha-material">
+            <dt><span class="numero-slot" aria-hidden="true">02</span>Enemigos</dt>
+            <dd>Algunos dejan objetos al ser derrotados. Si buscás uno en particular, el Manual del Aventurero puede ayudarte a ubicar enemigos y consultar sus posibles recompensas.</dd>
+          </div>
+          <div class="ficha-material">
+            <dt><span class="numero-slot" aria-hidden="true">03</span>Desafíos y dominios</dt>
+            <dd>Algunas actividades ofrecen materiales como recompensa. Revisá qué entrega cada una antes de decidir si querés hacerla.</dd>
+          </div>
         </dl>
       </section>
 
-      <section aria-labelledby="para-que">
+      <section class="uso-materiales" aria-labelledby="para-que">
         <h2 id="para-que">¿Para qué sirven?</h2>
-        <p>Los materiales pueden usarse para mejorar personajes y armas, fabricar objetos o preparar comidas. La descripción de cada objeto suele dar una pista sobre su uso.</p>
+        <p>Los materiales pueden servir para distintas cosas:</p>
+        <ul class="usos-lista-materiales">
+          <li>Mejorar personajes</li>
+          <li>Mejorar armas</li>
+          <li>Fabricar objetos</li>
+          <li>Preparar comidas</li>
+        </ul>
+        <p>La descripción de cada objeto suele dar una pista sobre su uso.</p>
         <p>Cuando quieras mejorar algo, revisá qué materiales pide el juego y buscá esos en particular. Así podés explorar con un objetivo claro sin intentar reunir todo a la vez.</p>
       </section>
 
-      <section aria-labelledby="metodo">
+      <section class="metodo-materiales" aria-labelledby="metodo">
         <h2 id="metodo">Una forma simple de buscarlos</h2>
         <ol>
           <li>Elegí qué personaje, arma u objeto querés mejorar.</li>
@@ -113,7 +124,7 @@
       <aside>
         <img class="imagen-decorativa" src="../img/decoracion4.png" alt="" aria-hidden="true" loading="lazy">
         <h2>No hace falta recolectar todo</h2>
-        <p>No hace falta recolectar todo de entrada. Empezá por lo que necesitás para una mejora concreta; si todavía no podés conseguirlo, podés buscarlo más adelante.</p>
+        <p>Empezá por lo que necesitás para una mejora concreta; si todavía no podés conseguirlo, podés buscarlo más adelante.</p>
       </aside>
 
       <nav class="navegacion-paginas" aria-label="Continuar con la guía">
