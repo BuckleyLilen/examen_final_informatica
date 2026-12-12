@@ -28,3 +28,23 @@ botonesSubmenu.forEach(function (boton) {
     }
   });
 });
+
+const botonVolverArriba = document.createElement("button");
+botonVolverArriba.type = "button";
+botonVolverArriba.className = "boton-volver-arriba";
+botonVolverArriba.setAttribute("aria-label", "Volver arriba");
+botonVolverArriba.title = "Volver arriba";
+botonVolverArriba.textContent = "↑";
+botonVolverArriba.hidden = true;
+document.body.appendChild(botonVolverArriba);
+
+window.addEventListener("scroll", function () {
+  botonVolverArriba.hidden = window.scrollY < 300;
+}, { passive: true });
+
+botonVolverArriba.addEventListener("click", function () {
+  window.scrollTo({
+    top: 0,
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+  });
+});
