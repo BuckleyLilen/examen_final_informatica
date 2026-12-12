@@ -2983,3 +2983,39 @@ section[aria-labelledby="interfaz"] .imagen-interfaz figcaption {
 h1 { font-size: 2.2rem; }
 h2 { font-size: 1.65rem; }
 h3 { font-size: 1.29rem; }
+
+.pagina-mapa-teyvat > article > .mapa-embebido {
+  padding: clamp(1.15rem, 2.7vw, 1.8rem);
+  background: linear-gradient(145deg, rgba(239, 247, 253, 0.94), rgba(223, 238, 250, 0.87));
+  border: 1px solid rgba(195, 216, 235, 0.95);
+  border-top: 3px solid #cba75a;
+  border-radius: 0.35rem 0.85rem 0.85rem 0.85rem;
+  box-shadow: 0 0.45rem 1.2rem rgba(23, 52, 82, 0.08);
+}
+
+.pagina-mapa-teyvat .mapa-embebido h2 {
+  margin-top: 0;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(203, 167, 90, 0.55);
+}
+
+.pagina-mapa-teyvat .mapa-embebido iframe {
+  display: block;
+  width: 100%;
+  min-height: 34rem;
+  border: 1px solid #b9cde0;
+  border-radius: 0.45rem;
+  background: #eaf2f8;
+}
+
+.pagina-mapa-teyvat .nota-mapa-externo {
+  margin-bottom: 0;
+  color: #526c85;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  .pagina-mapa-teyvat .mapa-embebido iframe {
+    min-height: 26rem;
+  }
+}
