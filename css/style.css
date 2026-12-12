@@ -417,12 +417,16 @@ main > article > section {
   }
 }
 
-.pagina-guia > article > nav[aria-label="Continuar con la guía"] {
+.navegacion-paginas {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
   margin-top: 1.5rem;
 }
 
-.pagina-guia > article > nav[aria-label="Continuar con la guía"] a {
+.navegacion-paginas a {
+  display: inline-block;
+  margin: 0;
   padding: 0.7rem 0.95rem;
   color: #fffaf0;
   background: #315f8c;
@@ -431,7 +435,7 @@ main > article > section {
   text-decoration: none;
 }
 
-.pagina-guia > article > nav[aria-label="Continuar con la guía"] a:hover {
+.navegacion-paginas a:hover {
   color: #fff;
   background: #204b76;
 }
@@ -688,17 +692,6 @@ aside {
   border-radius: 0.4rem;
 }
 
-main > article > nav[aria-label="Continuar con la guía"] {
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: 1.5rem;
-}
-
-main > article > nav[aria-label="Continuar con la guía"] a {
-  display: inline-block;
-  margin: 0.25rem 0.75rem 0.25rem 0;
-}
-
 form > div {
   margin: 0 0 1rem;
 }
@@ -798,7 +791,7 @@ textarea:focus-visible {
     margin: 0.35rem 0;
   }
 
-  main > article > nav[aria-label="Continuar con la guía"] {
+  main nav.navegacion-paginas {
     flex-direction: column;
   }
 
