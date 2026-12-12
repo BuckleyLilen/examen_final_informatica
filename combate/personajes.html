@@ -4,13 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Personajes | Teyvat desde cero</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Recursos visuales compartidos: tipografía y estilos del sitio. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
 <link href="../bootstrap/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+  <!-- Encabezado del sitio: marca y menu de navegacion. -->
   <header>
     <a class="marca-sitio" href="../index.html"><img src="../img/deseo.jpg" alt=""> <span>Teyvat desde cero</span></a>
 
@@ -62,10 +64,14 @@
   </nav>
   </header>
 
+  <!-- Contenido principal de la página del catálogo de personajes. -->
+  <!-- Contenido principal de esta pagina. -->
   <main class="pagina-guia pagina-catalogo-personajes">
     <nav aria-label="Ruta de navegación">
       <a href="../index.html">Inicio</a> / <span>Combate</span> / <span>Personajes</span>
     </nav>
+
+    <!-- Articulo que organiza el contenido de la guia. -->
 
     <article>
       <header class="encabezado-con-banner">
@@ -77,6 +83,8 @@
         </div>
       </header>
 
+      <!-- Seccion: Cómo leer una ficha. -->
+
       <section class="guia-ficha" aria-labelledby="leer-ficha">
         <h2 id="leer-ficha">Cómo leer una ficha</h2>
         <ul>
@@ -87,10 +95,13 @@
         <p>Para elegir a quién usar, también importa si te gusta su estilo de juego. Podés repasar <a href="roles-y-equipos.html">roles y equipos</a> antes de decidir.</p>
       </section>
 
+      <!-- Seccion: Conocé a los personajes. -->
+
       <section class="archivo-personajes" aria-labelledby="catalogo">
         <h2 id="catalogo">Conocé a los personajes</h2>
         <p>Recorré el catálogo para descubrir nombres. Podés buscar o filtrar por elemento y arma; cuando alguien te interese, elegí “Ver ficha”.</p>
         <a class="saltar-catalogo" href="#cierre-personajes">Saltar el catálogo e ir al cierre de la página</a>
+        <!-- Estos controles se leen desde personajes.js para buscar y filtrar. -->
         <form id="formulario-personaje" class="filtros-personajes" role="search">
           <div>
             <label for="nombre-busqueda">Nombre del personaje</label>
@@ -111,17 +122,23 @@
           <button type="submit">Aplicar filtros</button>
         </form>
 
+        <!-- JavaScript actualiza este estado y completa la lista desde la API. -->
         <p id="estado-api" role="status" aria-live="polite">Cargando el catálogo de personajes...</p>
         <ul id="lista-personajes" class="lista-personajes" aria-label="Catálogo de personajes"></ul>
         <p id="sin-resultados" hidden>No hay personajes que coincidan con esos filtros.</p>
+        <!-- Aquí se inserta la ficha del personaje elegido. -->
+        <!-- Seccion: Ficha del personaje. -->
         <section class="resultado-ficha" aria-labelledby="titulo-ficha">
           <h2 id="titulo-ficha">Ficha del personaje</h2>
           <p id="estado-ficha" role="status" aria-live="polite">Elegí un personaje del catálogo para consultar su ficha.</p>
           <div id="detalle-personaje"></div>
           <button type="button" id="volver-catalogo" class="boton-volver-catalogo" hidden>Volver a la selección de personajes</button>
         </section>
+        <!-- Atribución de la fuente externa de datos del catálogo. -->
         <p class="fuente-personajes">Los datos vienen de <a href="https://github.com/devesh-anand/genshin-api" target="_blank" rel="noopener noreferrer">Genshin API</a>, una API comunitaria no oficial. No consulta tu cuenta de juego y algunos campos pueden no estar traducidos al español.</p>
       </section>
+
+      <!-- Contenido complementario de la pagina. -->
 
       <aside id="cierre-personajes" tabindex="-1">
         <img class="imagen-decorativa" src="../img/decoracion8.png" alt="" aria-hidden="true" loading="lazy">
@@ -136,6 +153,8 @@
     </article>
   </main>
 
+  <!-- Pie compartido con enlaces de contacto y créditos. -->
+  <!-- Pie del sitio con enlaces de contacto y creditos. -->
   <footer>
     <p class="texto-pie"><strong>Teyvat desde cero</strong><br><span>Guía para empezar en Teyvat, sin spoilers.</span></p>
     <nav aria-label="Navegación del pie">
@@ -143,8 +162,12 @@
       <a href="../creditos.html">Créditos</a>
     </nav>
   </footer>
+  <!-- Carga la lógica del catálogo y luego el menú compartido. -->
+  <!-- Scripts que agregan interactividad y componentes. -->
   <script src="../js/personajes.js"></script>
+  <!-- Scripts que agregan interactividad y componentes. -->
   <script src="../js/menu.js"></script>
+  <!-- Scripts que agregan interactividad y componentes. -->
   <script src="../bootstrap/bootstrap.bundle.min.js"></script>
 </body>
 </html>

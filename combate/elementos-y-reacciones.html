@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+  <!-- Encabezado del sitio: marca y menu de navegacion. -->
   <header>
     <a class="marca-sitio" href="../index.html"><img src="../img/deseo.jpg" alt=""> <span>Teyvat desde cero</span></a>
 
@@ -62,10 +63,14 @@
   </nav>
   </header>
 
+  <!-- Contenido principal de esta pagina. -->
+
   <main class="pagina-guia pagina-elementos">
     <nav aria-label="Ruta de navegación">
       <a href="../index.html">Inicio</a> / <span>Combate</span> / <span>Elementos y reacciones</span>
     </nav>
+
+    <!-- Articulo que organiza el contenido de la guia. -->
 
     <article>
       <header class="encabezado-con-banner">
@@ -76,6 +81,8 @@
           <p>Los personajes pueden usar distintos elementos. Cuando combinás elementos compatibles sobre un objetivo, puede producirse una reacción con un efecto propio.</p>
         </div>
       </header>
+
+      <!-- Seccion: Los siete elementos. -->
 
       <section class="tablero-elemental" aria-labelledby="elementos">
         <h2 id="elementos">Los siete elementos</h2>
@@ -89,11 +96,14 @@
           <li><article><img class="icono-elemento" src="../img/geo.avif" alt="Símbolo de Geo" loading="lazy"><h3>Geo</h3><p>Roca</p><button type="button" class="elemento-galeria" data-nombre="Geo" data-descripcion="Se asocia con la roca. Al combinar elementos compatibles pueden producirse reacciones." aria-pressed="false">Ver ficha de Geo</button></article></li>
           <li><article><img class="icono-elemento" src="../img/dendro.png" alt="Símbolo de Dendro" loading="lazy"><h3>Dendro</h3><p>Naturaleza</p><button type="button" class="elemento-galeria" data-nombre="Dendro" data-descripcion="Se asocia con la naturaleza. Junto con Hydro, puede producir Florecimiento." aria-pressed="false">Ver ficha de Dendro</button></article></li>
         </ul>
+        <!-- Articulo que organiza el contenido de la guia. -->
         <article id="ficha-elemento" aria-live="polite">
           <h3 id="nombre-elemento">Elegí un elemento</h3>
           <p id="descripcion-elemento">La información de la ficha seleccionada va a aparecer acá.</p>
         </article>
       </section>
+
+      <!-- Seccion: Tres reacciones para conocer. -->
 
       <section class="panel-reacciones" aria-labelledby="reacciones">
         <h2 id="reacciones">Tres reacciones para conocer</h2>
@@ -106,6 +116,8 @@
           <div class="combinacion-reaccion"><dt><span>Dendro + Hydro</span><strong>Florecimiento</strong></dt><dd>La combinación genera núcleos Dendro que pueden reaccionar de otras maneras.</dd></div>
         </dl>
       </section>
+
+      <!-- Contenido complementario de la pagina. -->
 
       <aside>
         <img class="imagen-decorativa" src="../img/decoracion.png" alt="" aria-hidden="true" loading="lazy">
@@ -120,6 +132,8 @@
     </article>
   </main>
 
+  <!-- Pie del sitio con enlaces de contacto y creditos. -->
+
   <footer>
     <p class="texto-pie"><strong>Teyvat desde cero</strong><br><span>Guía para empezar en Teyvat, sin spoilers.</span></p>
     <nav aria-label="Navegación del pie">
@@ -127,8 +141,11 @@
       <a href="../creditos.html">Créditos</a>
     </nav>
   </footer>
+  <!-- Scripts que agregan interactividad y componentes. -->
   <script src="../js/galeria-elementos.js"></script>
+  <!-- Scripts que agregan interactividad y componentes. -->
   <script src="../js/menu.js"></script>
+  <!-- Scripts que agregan interactividad y componentes. -->
   <script src="../bootstrap/bootstrap.bundle.min.js"></script>
 </body>
 </html>
