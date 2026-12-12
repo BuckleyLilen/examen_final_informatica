@@ -8,6 +8,9 @@ const listaPersonajes = document.querySelector("#lista-personajes");
 const sinResultados = document.querySelector("#sin-resultados");
 const estadoFicha = document.querySelector("#estado-ficha");
 const detallePersonaje = document.querySelector("#detalle-personaje");
+const tituloFicha = document.querySelector("#titulo-ficha");
+const tituloCatalogo = document.querySelector("#catalogo");
+const botonVolverCatalogo = document.querySelector("#volver-catalogo");
 
 let personajes = [];
 
@@ -108,6 +111,7 @@ async function consultarFicha(id, boton) {
   estadoFicha.textContent = "Consultando la ficha...";
   detallePersonaje.replaceChildren();
   boton.disabled = true;
+  tituloFicha.scrollIntoView({ behavior: "smooth", block: "start" });
 
   try {
     const respuesta = await fetch(`${API_PERSONAJES}/${encodeURIComponent(id)}`);
@@ -118,6 +122,7 @@ async function consultarFicha(id, boton) {
     const personaje = await respuesta.json();
     detallePersonaje.append(crearFicha(personaje));
     estadoFicha.textContent = "Ficha cargada desde la API.";
+    botonVolverCatalogo.hidden = false;
   } catch (error) {
     estadoFicha.textContent = "No se pudo cargar esta ficha ahora. Revisá tu conexión e intentá nuevamente.";
   } finally {
@@ -139,6 +144,10 @@ listaPersonajes.addEventListener("click", function (evento) {
   if (boton) {
     consultarFicha(boton.dataset.personajeId, boton);
   }
+});
+
+botonVolverCatalogo.addEventListener("click", function () {
+  tituloCatalogo.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 async function cargarPersonajes() {

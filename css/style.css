@@ -2644,6 +2644,33 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
   border-top: 1px solid #c9dbea;
 }
 
+.pagina-catalogo-personajes #titulo-ficha {
+  scroll-margin-top: 1rem;
+}
+
+.pagina-catalogo-personajes #catalogo {
+  scroll-margin-top: 1rem;
+}
+
+.pagina-catalogo-personajes .boton-volver-catalogo {
+  min-height: 2.4rem;
+  margin-top: 0.8rem;
+  padding: 0.45rem 0.8rem;
+  color: #173452;
+  background: #f0daa4;
+  border: 1px solid #cba75a;
+  border-radius: 0.35rem;
+  cursor: pointer;
+}
+
+.pagina-catalogo-personajes .boton-volver-catalogo:hover {
+  background: #e7cf94;
+}
+
+.pagina-catalogo-personajes .boton-volver-catalogo[hidden] {
+  display: none;
+}
+
 .pagina-catalogo-personajes .ficha-personaje {
   min-width: 0;
   margin: 0;
