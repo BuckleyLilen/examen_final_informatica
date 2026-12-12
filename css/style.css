@@ -1,3 +1,10 @@
+/*
+  TEYVAT DESDE CERO — HOJA DE ESTILOS
+  Orden: estilos base y compartidos; componentes; páginas; adaptaciones responsive.
+  Cada encabezado marca el alcance del bloque que sigue.
+*/
+
+/* 01. Base, tipografía y fondo del sitio */
 * {
   box-sizing: border-box;
 }
@@ -33,6 +40,7 @@ a:hover {
   color: #123c68;
 }
 
+/* 02. Encabezado y estructura principal */
 body > header {
   padding: 1.25rem 5%;
   background-color: rgba(225, 240, 255, 0.92);
@@ -129,7 +137,7 @@ main > article > section {
   margin: 1.5rem 0;
 }
 
-/* Estilo de las páginas de la guía para empezar */
+/* 03. Componentes compartidos de las páginas guía */
 .pagina-guia > article {
   padding: 0;
   background: transparent;
@@ -283,6 +291,7 @@ main > article > section {
   font-size: 0.9rem;
 }
 
+/* 04. Galería de Teyvat y visor de imágenes */
 .filtros-galeria {
   display: flex;
   flex-wrap: wrap;
@@ -412,6 +421,7 @@ main > article > section {
   }
 }
 
+/* 05. Navegación entre páginas */
 .navegacion-paginas {
   display: flex;
   flex-wrap: wrap;
@@ -422,19 +432,23 @@ main > article > section {
 .navegacion-paginas a {
   display: inline-block;
   margin: 0;
-  padding: 0.7rem 0.95rem;
-  color: #fffaf0;
-  background: #315f8c;
-  border: 1px solid #315f8c;
-  border-radius: 0.4rem;
+  padding: 0.65rem 0.95rem;
+  color: #173452;
+  background: rgba(239, 247, 253, 0.94);
+  border: 1px solid #cba75a;
+  border-radius: 0.3rem 0.65rem 0.65rem 0.65rem;
+  box-shadow: 0 0.25rem 0.7rem rgba(11, 34, 59, 0.1);
   text-decoration: none;
+  transition: transform 160ms ease, background-color 160ms ease;
 }
 
 .navegacion-paginas a:hover {
-  color: #fff;
-  background: #204b76;
+  color: #173452;
+  background: #f0daa4;
+  transform: translateY(-2px);
 }
 
+/* 06. Inicio: portada y accesos a las guías */
 main > section[aria-labelledby="buscar-tema"] {
   display: flex;
   flex-wrap: wrap;
@@ -764,19 +778,24 @@ footer a {
   margin-right: 1rem;
 }
 
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid #c49a43;
-  outline-offset: 2px;
-}
-
-@media (max-width: 700px) {
+@media (max-width: 850px) {
+  /* Ajuste del fondo móvil para evitar franjas oscuras en los bordes */
   body {
-    background-attachment: scroll;
-    background-size: cover;
+    position: relative;
+    isolation: isolate;
+    background-image: none;
+  }
+
+  body::before {
+    position: fixed;
+    z-index: -1;
+    inset: -6vh -8vw;
+    background-image: url("../img/fondo.jpeg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: auto 125%;
+    content: "";
+    pointer-events: none;
   }
 
   body > header {
@@ -1423,22 +1442,7 @@ main > nav[aria-label="Ruta de navegación"] a {
   box-shadow: 0 0.45rem 1.2rem rgba(11, 34, 59, 0.12);
 }
 
-.navegacion-paginas a {
-  padding: 0.65rem 0.95rem;
-  color: #173452;
-  background: rgba(239, 247, 253, 0.94);
-  border: 1px solid #cba75a;
-  border-radius: 0.3rem 0.65rem 0.65rem 0.65rem;
-  box-shadow: 0 0.25rem 0.7rem rgba(11, 34, 59, 0.1);
-  transition: transform 160ms ease, background-color 160ms ease;
-}
-
-.navegacion-paginas a:hover {
-  color: #173452;
-  background: #f0daa4;
-  transform: translateY(-2px);
-}
-
+/* Accesibilidad: resaltar controles al recorrer el sitio con teclado */
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
@@ -1539,7 +1543,7 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
   margin-bottom: 0;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 850px) {
   section[aria-labelledby="interfaz"] .explorador-interfaz {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1552,7 +1556,8 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
 
 
   section[aria-labelledby="interfaz"] .imagen-interfaz img {
-    max-height: 18rem;
+    width: 100%;
+    max-height: none;
     height: auto;
     object-fit: contain;
   }
@@ -1697,7 +1702,7 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
 
 
 
-@media (max-width: 700px) {
+@media (max-width: 850px) {
   .pagina-primeras-horas .parada-exploracion {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1711,8 +1716,15 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .pagina-primeras-horas > article > aside {
+    width: 100%;
+    float: none;
+    clear: both;
+  }
+
   .pagina-primeras-horas > article > aside .imagen-decorativa {
     display: none;
+    float: none;
   }
 
   .pagina-primeras-horas .ruta-primeras-horas > .parada-ruta {
@@ -1911,8 +1923,7 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
   grid-column: 1 / -1;
 }
 
-.pagina-mapa-teyvat .panel-mapa p,
-.pagina-mapa-teyvat .panel-descubrimientos p {
+.pagina-mapa-teyvat .panel-mapa p {
   grid-column: 2;
 }
 
@@ -2294,6 +2305,7 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.8rem;
   margin: 1.1rem 0;
+  counter-reset: slot-equipo;
 }
 
 .pagina-equipos .casillero-rol {
@@ -2304,6 +2316,7 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
   border: 1px solid rgba(220, 236, 251, 0.3);
   border-radius: 0.65rem 0.65rem 1.4rem 0.65rem;
+  counter-increment: slot-equipo;
 }
 
 .pagina-equipos .casillero-rol::before {
@@ -2321,14 +2334,6 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
   content: counter(slot-equipo, decimal-leading-zero);
   font-size: 0.78rem;
   font-weight: 700;
-}
-
-.pagina-equipos .formacion-roles {
-  counter-reset: slot-equipo;
-}
-
-.pagina-equipos .casillero-rol {
-  counter-increment: slot-equipo;
 }
 
 .pagina-equipos .casillero-rol dt {
@@ -2737,6 +2742,28 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
   font-size: 0.9rem;
 }
 
+/* Acceso para omitir el catálogo extenso de personajes */
+.pagina-catalogo-personajes .saltar-catalogo {
+  display: inline-block;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0.55rem 0.85rem;
+  color: #173452;
+  background: #f0daa4;
+  border: 1px solid #cba75a;
+  border-radius: 0.4rem;
+  text-decoration: none;
+}
+
+.pagina-catalogo-personajes .saltar-catalogo:hover {
+  color: #173452;
+  background: #e7cf94;
+  text-decoration: underline;
+}
+
+.pagina-catalogo-personajes #cierre-personajes {
+  scroll-margin-top: 1rem;
+}
+
 @media (max-width: 850px) {
   .pagina-catalogo-personajes #formulario-personaje.filtros-personajes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2901,14 +2928,16 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
   font-weight: 700;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 850px) {
   .pagina-desafio-elemental .imagen-reaccion {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
+    text-align: center;
   }
 
   .pagina-desafio-elemental .imagen-reaccion img {
-    width: min(100%, 12rem);
+    width: min(100%, 24rem);
+    max-width: 100%;
     max-height: none;
     height: auto;
     object-fit: contain;
@@ -3028,17 +3057,23 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
   background: transparent;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 850px) {
   .pagina-creditos > article > .datos-trabajo {
     grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .pagina-creditos .contenido-datos {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .pagina-creditos .imagen-traveler-creditos {
-    width: min(100%, 22rem);
-    height: 18rem;
+    width: min(100%, 18rem);
+    height: auto;
     min-height: 0;
     justify-self: center;
-    object-position: center 28%;
+    object-fit: contain;
   }
 }
 
@@ -3155,6 +3190,7 @@ h3 { font-size: 1.29rem; }
   }
 }
 
+/* Inicio: bloque de música y su adaptación a pantallas angostas */
 .pagina-inicio > .musica-inicio {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.8fr);
@@ -3197,58 +3233,5 @@ h3 { font-size: 1.29rem; }
 @media (max-width: 700px) {
   .pagina-inicio > .musica-inicio {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pagina-inicio .musica-inicio iframe {
-  display: block;
-  width: 100%;
-  height: 152px;
-  min-height: 152px;
-  border: 0;
-  border-radius: 0.75rem;
-  background: transparent;
-}
-}
-
-/* Acceso para omitir el catálogo extenso de personajes */
-.pagina-catalogo-personajes .saltar-catalogo {
-  display: inline-block;
-  margin: 0.25rem 0 0.75rem;
-  padding: 0.55rem 0.85rem;
-  color: #173452;
-  background: #f0daa4;
-  border: 1px solid #cba75a;
-  border-radius: 0.4rem;
-  text-decoration: none;
-}
-
-.pagina-catalogo-personajes .saltar-catalogo:hover {
-  color: #173452;
-  background: #e7cf94;
-  text-decoration: underline;
-}
-
-.pagina-catalogo-personajes #cierre-personajes {
-  scroll-margin-top: 1rem;
-}
-
-/* Recorte del fondo para que no se vean las franjas negras en celular */
-@media (max-width: 700px) {
-  body {
-    position: relative;
-    isolation: isolate;
-    background-image: none;
-  }
-
-  body::before {
-    position: fixed;
-    z-index: -1;
-    inset: -6vh -8vw;
-    background-image: url("../img/fondo.jpeg");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    content: "";
-    pointer-events: none;
   }
 }
