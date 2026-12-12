@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | Guía para empezar en Genshin Impact</title>
+</head>
+<body>
+  <header>
+    <h1>Contacto</h1>
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="empezar/antes-de-jugar.html">Empezar</a></li>
+        <li><a href="explorar/moverse-por-teyvat.html">Explorar</a></li>
+        <li><a href="combate/elementos-y-reacciones.html">Combate</a></li>
+        <li><a href="practicar/desafio-elemental.html">Practicar</a></li>
+        <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+        <li><a href="creditos.html">Créditos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>¿Tenés dudas sobre el juego?</h2>
+      <p>Dejanos tu pregunta sobre Genshin Impact y un correo para poder responderte.</p>
+      <form action="https://formsubmit.co/buckleylilen4@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Pregunta sobre Genshin Impact">
+
+        <div>
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+        </div>
+
+        <div>
+          <label for="correo">Tu correo electrónico</label>
+          <input type="email" id="correo" name="email" autocomplete="email" required>
+        </div>
+
+        <div>
+          <label for="tema">Tema de la consulta</label>
+          <select id="tema" name="tema" required>
+            <option value="" selected disabled>Elegí un tema</option>
+            <option value="inicio">Primeros pasos</option>
+            <option value="exploracion">Exploración</option>
+            <option value="combate">Combate y elementos</option>
+            <option value="personajes">Personajes y equipos</option>
+            <option value="progreso">Progreso y materiales</option>
+            <option value="otro">Otro tema</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="pregunta">¿Cuál es tu pregunta?</label>
+          <textarea id="pregunta" name="pregunta" rows="8" required></textarea>
+        </div>
+
+        <button type="submit">Enviar pregunta</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <a href="contacto.html">Contacto</a>
+    <a href="creditos.html">Créditos</a>
+  </footer>
+</body>
+</html>
