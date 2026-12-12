@@ -1,4 +1,4 @@
-const API_PERSONAJES = "https://genshin.jmp.blue/characters";
+const API_PERSONAJES = "https://genshin-api.deve.sh/characters";
 const formularioPersonaje = document.querySelector("#formulario-personaje");
 const busquedaPersonaje = document.querySelector("#nombre-busqueda");
 const filtroElemento = document.querySelector("#filtro-elemento");
@@ -110,7 +110,7 @@ async function consultarFicha(id, boton) {
   boton.disabled = true;
 
   try {
-    const respuesta = await fetch(`${API_PERSONAJES}/${encodeURIComponent(id)}?lang=es`);
+    const respuesta = await fetch(`${API_PERSONAJES}/${encodeURIComponent(id)}`);
     if (!respuesta.ok) {
       throw new Error("No se pudo consultar la ficha.");
     }
@@ -143,22 +143,18 @@ listaPersonajes.addEventListener("click", function (evento) {
 
 async function cargarPersonajes() {
   try {
-    const respuesta = await fetch(`${API_PERSONAJES}/all?lang=es`);
+    const respuesta = await fetch(`${API_PERSONAJES}?details=true`);
     if (!respuesta.ok) {
       throw new Error("No se pudo consultar el catálogo.");
     }
 
     const datos = await respuesta.json();
-    const lista = Array.isArray(datos)
-      ? datos.map(function (personaje) {
-        return [personaje.id || personaje.name, personaje];
-      })
-      : Object.entries(datos);
+    const lista = Array.isArray(datos.characters) ? datos.characters : [];
 
-    personajes = lista.filter(function ([id, personaje]) {
-      return id && personaje && typeof personaje.name === "string";
-    }).map(function ([id, personaje]) {
-      return { ...personaje, id };
+    personajes = lista.filter(function (personaje) {
+      return personaje && typeof personaje.key === "string" && typeof personaje.name === "string";
+    }).map(function (personaje) {
+      return { ...personaje, id: personaje.key };
     }).sort(function (a, b) {
       return a.name.localeCompare(b.name, "es");
     });
