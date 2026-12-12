@@ -1570,3 +1570,128 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Primeras horas como recorrido de viaje */
+.pagina-primeras-horas .ruta-primeras-horas {
+  position: relative;
+  margin: 0.25rem 0 1.5rem;
+  padding: 0.2rem 0;
+  counter-reset: parada;
+}
+
+.pagina-primeras-horas .ruta-primeras-horas::before {
+  position: absolute;
+  top: 2.2rem;
+  bottom: 2.2rem;
+  left: 1.2rem;
+  width: 2px;
+  background: linear-gradient(#cba75a, rgba(203, 167, 90, 0.18));
+  content: "";
+}
+
+.pagina-primeras-horas .ruta-primeras-horas > .parada-ruta {
+  position: relative;
+  margin: 0;
+  padding: 1.4rem 1.2rem 1.5rem 4rem;
+  background: linear-gradient(90deg, rgba(239, 247, 253, 0.76), rgba(239, 247, 253, 0.28));
+  border: 0;
+  border-bottom: 1px solid rgba(203, 167, 90, 0.55);
+  border-radius: 0;
+  box-shadow: none;
+  counter-increment: parada;
+}
+
+.pagina-primeras-horas .ruta-primeras-horas > .parada-ruta::before {
+  position: absolute;
+  top: 1.25rem;
+  left: 0.3rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  color: #173452;
+  background: #f0daa4;
+  border: 2px solid #cba75a;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.3rem rgba(220, 236, 251, 0.72);
+  content: counter(parada);
+  font-weight: 700;
+}
+
+.pagina-primeras-horas .ruta-primeras-horas > .parada-ruta h2 {
+  padding: 0;
+  border: 0;
+}
+
+.pagina-primeras-horas .parada-exploracion {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.8fr);
+  gap: 0 1.25rem;
+  align-items: center;
+}
+
+.pagina-primeras-horas .parada-exploracion h2 {
+  grid-column: 1 / -1;
+}
+
+.pagina-primeras-horas .parada-exploracion p {
+  grid-column: 1;
+}
+
+.pagina-primeras-horas .parada-exploracion .imagen-guia-seccion {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  margin: 0.3rem 0;
+}
+
+.pagina-primeras-horas .parada-exploracion .imagen-guia-seccion img {
+  max-height: 15rem;
+  object-fit: cover;
+}
+
+.pagina-primeras-horas > article > aside {
+  padding: 1.5rem;
+  color: #f7f4ed;
+  background: linear-gradient(125deg, rgba(17, 43, 72, 0.96), rgba(49, 95, 140, 0.92));
+  border: 1px solid rgba(232, 205, 143, 0.75);
+  border-radius: 0.45rem 1rem 1rem 1rem;
+}
+
+.pagina-primeras-horas > article > aside h2 {
+  color: #fffaf0;
+}
+
+.pagina-primeras-horas > article > aside ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding-left: 1.5rem;
+}
+
+.pagina-primeras-horas > article > aside li {
+  padding: 0.7rem;
+  color: #edf4fa;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(240, 218, 164, 0.35);
+  border-radius: 0.4rem;
+}
+
+.pagina-primeras-horas > article > aside li::marker {
+  color: #f0daa4;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .pagina-primeras-horas .parada-exploracion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagina-primeras-horas .parada-exploracion .imagen-guia-seccion {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .pagina-primeras-horas > article > aside ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
