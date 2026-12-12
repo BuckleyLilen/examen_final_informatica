@@ -14,7 +14,7 @@ body {
   min-height: 100vh;
   flex-direction: column;
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   line-height: 1.6;
   color: #173452;
   background-color: #dcecfb;
@@ -1517,8 +1517,7 @@ section[aria-labelledby="interfaz"] .panel-interfaz {
 section[aria-labelledby="interfaz"] .imagen-interfaz {
   margin: 0;
 }
-
-section[aria-labelledby="interfaz"] .imagen-interfaz img {
+  section[aria-labelledby="interfaz"] .imagen-interfaz img {
   display: block;
   width: 100%;
   max-height: 14rem;
@@ -1555,6 +1554,7 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
     gap: 0.65rem;
     padding: 0.7rem;
   }
+
 
   section[aria-labelledby="interfaz"] .imagen-interfaz img {
     max-height: 10rem;
@@ -1664,22 +1664,41 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
 .pagina-primeras-horas > article > aside ol {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.65rem;
-  padding-left: 1.5rem;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: pasos-sesion;
 }
 
 .pagina-primeras-horas > article > aside li {
-  padding: 0.7rem;
+  position: relative;
+  min-height: 5rem;
+  padding: 0.8rem 0.8rem 0.8rem 3rem;
   color: #edf4fa;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(240, 218, 164, 0.35);
   border-radius: 0.4rem;
+  counter-increment: pasos-sesion;
 }
 
-.pagina-primeras-horas > article > aside li::marker {
-  color: #f0daa4;
+.pagina-primeras-horas > article > aside li::before {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.75rem;
+  display: grid;
+  width: 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  color: #173452;
+  background: #f0daa4;
+  border: 1px solid #cba75a;
+  border-radius: 50%;
+  content: counter(pasos-sesion);
   font-weight: 700;
+  line-height: 1;
 }
+
+
 
 @media (max-width: 700px) {
   .pagina-primeras-horas .parada-exploracion {
@@ -2008,7 +2027,7 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
   margin: 0 0 0.2rem;
   color: #204b76;
   font-family: "Marcellus", serif;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
 }
 
 .pagina-materiales .ficha-material dd {
@@ -2347,16 +2366,39 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
   grid-column: 2;
   grid-row: 2;
   display: grid;
-  gap: 0.45rem;
-  padding-left: 1.4rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55rem;
+  padding: 0;
   margin: 0.3rem 0;
+  list-style: none;
+  counter-reset: pasos-armado;
 }
 
+.pagina-equipos .panel-armado ol li::before {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.7rem;
+  display: grid;
+  width: 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  color: #173452;
+  background: #f0daa4;
+  border: 1px solid #cba75a;
+  border-radius: 50%;
+  content: counter(pasos-armado);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
 .pagina-equipos .panel-armado ol li {
-  padding: 0.5rem 0.65rem;
+  position: relative;
+  min-height: 3.3rem;
+  padding: 0.65rem 0.75rem 0.65rem 3rem;
   background: rgba(255, 255, 255, 0.55);
   border-bottom: 1px solid rgba(203, 167, 90, 0.52);
   border-radius: 0.25rem;
+  counter-increment: pasos-armado;
 }
 
 @media (max-width: 800px) {
@@ -2916,3 +2958,28 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
     object-position: center 25%;
   }
 }
+
+/* El pie de la imagen de interfaz necesita aire antes del borde */
+section[aria-labelledby="interfaz"] .imagen-interfaz figcaption {
+  display: block;
+  padding: 0.65rem 0.8rem 0.95rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 700px) {
+  section[aria-labelledby="interfaz"] .imagen-interfaz figcaption {
+    padding: 0.55rem 0.55rem 0.8rem;
+    line-height: 1.4;
+  }
+}
+
+/* Mantener visibles las caras en el banner compartido de Explorar */
+.pagina-mapa-teyvat .imagen-portada-guia,
+.pagina-materiales .imagen-portada-guia {
+  object-position: center 35%;
+}
+
+/* Mantener los tamaños base de los títulos como estaban */
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.65rem; }
+h3 { font-size: 1.29rem; }
