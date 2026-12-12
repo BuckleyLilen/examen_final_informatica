@@ -61,7 +61,7 @@
   </nav>
   </header>
 
-  <main class="pagina-guia">
+  <main class="pagina-guia pagina-equipos">
     <nav aria-label="Ruta de navegación">
       <a href="../index.html">Inicio</a> / <span>Combate</span> / <span>Roles y equipos</span>
     </nav>
@@ -76,25 +76,30 @@
         </div>
       </header>
 
-      <section aria-labelledby="roles">
+      <section class="panel-roles" aria-labelledby="roles">
         <h2 id="roles">Algunas funciones posibles</h2>
-        <dl>
-          <dt>Personaje en campo</dt>
-          <dd>Es quien suele permanecer activo para atacar y usar sus habilidades.</dd>
-
-          <dt>Daño desde fuera del campo</dt>
-          <dd>Puede dejar una habilidad activa y permitir que otro personaje tome el lugar principal.</dd>
-
-          <dt>Apoyo</dt>
-          <dd>Ayuda al equipo con efectos como mejorar sus capacidades o facilitar reacciones elementales.</dd>
-
-          <dt>Supervivencia</dt>
-          <dd>Puede recuperar vida o proteger al equipo con escudos u otras defensas.</dd>
+        <dl class="formacion-roles">
+          <div class="casillero-rol">
+            <dt>En campo</dt>
+            <dd>Quien permanece activo para atacar y usar sus habilidades.</dd>
+          </div>
+          <div class="casillero-rol">
+            <dt>Daño de apoyo</dt>
+            <dd>Puede dejar una habilidad activa para que otra persona tome el lugar principal.</dd>
+          </div>
+          <div class="casillero-rol">
+            <dt>Apoyo</dt>
+            <dd>Puede mejorar al equipo o facilitar reacciones elementales.</dd>
+          </div>
+          <div class="casillero-rol">
+            <dt>Supervivencia</dt>
+            <dd>Puede recuperar vida o proteger al equipo con defensas.</dd>
+          </div>
         </dl>
         <p>Estas funciones se superponen: un personaje puede aportar daño, apoyo y supervivencia, según sus habilidades y cómo lo uses.</p>
       </section>
 
-      <section aria-labelledby="armar">
+      <section class="panel-armado" aria-labelledby="armar">
         <h2 id="armar">Cómo empezar a organizar un equipo</h2>
         <figure class="imagen-guia imagen-guia-seccion">
           <img src="../img/equipo.png" alt="Pantalla de selección del equipo con cuatro personajes de Genshin Impact" loading="lazy">
