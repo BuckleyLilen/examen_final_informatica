@@ -692,6 +692,26 @@ aside {
   border-radius: 0.4rem;
 }
 
+.imagen-decorativa {
+  float: right;
+  width: 6.5rem;
+  height: 6.5rem;
+  object-fit: contain;
+  margin: 0 0 0.5rem 1rem;
+  pointer-events: none;
+}
+
+.imagen-decorativa.decoracion-ancha {
+  width: 8rem;
+  height: 5.5rem;
+}
+
+aside::after {
+  display: block;
+  clear: both;
+  content: "";
+}
+
 form > div {
   margin: 0 0 1rem;
 }
