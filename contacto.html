@@ -60,9 +60,19 @@
   </nav>
   </header>
 
-  <main>
-    <section>
-      <h2>¿Tenés dudas sobre el juego?</h2>
+  <main class="pagina-guia pagina-contacto">
+    <article>
+      <header class="encabezado-contacto">
+        <div class="texto-contacto">
+          <p class="etiqueta-portada-guia">CONSULTAS SOBRE TEYVAT</p>
+          <h1>Contacto</h1>
+          <p>¿Te surgió una duda mientras jugabas? Paimon te acompaña: contanos qué necesitás saber y dejá un correo para que podamos responderte.</p>
+        </div>
+        <img src="img/paimon.png" alt="Paimon, lista para acompañarte con tus dudas sobre el juego" loading="lazy">
+      </header>
+
+      <section aria-labelledby="consulta-contacto">
+      <h2 id="consulta-contacto">¿Tenés dudas sobre el juego?</h2>
       <p>Dejanos tu pregunta sobre Genshin Impact y un correo para poder responderte.</p>
       <form id="formulario-contacto" action="https://formsubmit.co/buckleylilen4@gmail.com" method="POST" novalidate>
         <input type="hidden" name="_subject" value="Pregunta sobre Genshin Impact">
@@ -102,7 +112,8 @@
         <p id="mensaje-error" role="alert" aria-live="assertive"></p>
         <button type="submit">Enviar pregunta</button>
       </form>
-    </section>
+      </section>
+    </article>
   </main>
 
   <footer>

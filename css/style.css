@@ -182,6 +182,32 @@ main > article > section {
   margin: 0 0 0.5rem;
 }
 
+.pagina-contacto > article > header.encabezado-contacto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 18rem;
+}
+
+.pagina-contacto .texto-contacto {
+  max-width: 44rem;
+}
+
+.pagina-contacto > article > header.encabezado-contacto img {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(7rem, 17vw, 11rem);
+  max-height: 15rem;
+  object-fit: contain;
+  align-self: flex-end;
+  margin: 0 -0.5rem -1rem 0;
+}
+
+.pagina-contacto form {
+  max-width: 44rem;
+}
+
 .pagina-guia > article > section {
   margin: 1rem 0;
   padding: clamp(1rem, 2.5vw, 1.5rem);
@@ -747,6 +773,17 @@ textarea:focus-visible {
 
   main > article > nav[aria-label="Continuar con la guía"] {
     flex-direction: column;
+  }
+
+  .pagina-contacto > article > header.encabezado-contacto {
+    min-height: 0;
+    gap: 0.5rem;
+  }
+
+  .pagina-contacto > article > header.encabezado-contacto img {
+    width: 6rem;
+    max-height: 9rem;
+    margin: 0 -0.4rem -0.5rem 0;
   }
 }
 /* Menú principal con submenús desplegables */
