@@ -1695,3 +1695,180 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Progreso y rutina: panel de estado y ciclo flexible */
+.pagina-progreso #dos-progresos + .paneles-progreso {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.pagina-progreso .marcador-progreso {
+  min-width: 0;
+  padding: 1.1rem 1.2rem;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(222, 238, 251, 0.92));
+  border: 1px solid #c5d9eb;
+  border-left: 4px solid #cba75a;
+  border-radius: 0.35rem 0.8rem 0.8rem 0.8rem;
+}
+
+.pagina-progreso .marcador-progreso dt {
+  margin: 0 0 0.45rem;
+  color: #204b76;
+  font-family: "Marcellus", serif;
+  font-size: 1.25rem;
+}
+
+.pagina-progreso .marcador-progreso dd {
+  color: #31506d;
+}
+
+.pagina-progreso .panel-pista {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(15rem, 0.9fr);
+  gap: 0 1.2rem;
+  align-items: center;
+}
+
+.pagina-progreso .panel-pista h2 {
+  grid-column: 1 / -1;
+}
+
+.pagina-progreso .panel-pista p {
+  grid-column: 1;
+}
+
+.pagina-progreso .panel-pista .imagen-guia-seccion {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  margin: 0.25rem 0;
+}
+
+.pagina-progreso .panel-pista .imagen-guia-seccion img {
+  max-height: 16rem;
+  object-fit: cover;
+}
+
+.pagina-progreso .recurso-resina {
+  background: linear-gradient(120deg, rgba(240, 218, 164, 0.42), rgba(239, 247, 253, 0.9));
+  border-top-color: #b28a3f;
+}
+
+.pagina-progreso .recurso-resina h2::before {
+  margin-right: 0.55rem;
+  color: #a47d34;
+  content: "◉";
+  font-family: sans-serif;
+  font-size: 0.85em;
+}
+
+.pagina-progreso > article > aside.ciclo-rutina {
+  padding: 1.4rem;
+  color: #173452;
+  background: linear-gradient(135deg, rgba(255, 250, 237, 0.97), rgba(235, 244, 252, 0.96));
+  border: 1px solid rgba(203, 167, 90, 0.72);
+  border-radius: 1rem 0.35rem 1rem 1rem;
+}
+
+.pagina-progreso > article > aside.ciclo-rutina h2 {
+  color: #204b76;
+}
+
+.pagina-progreso .ciclo-rutina ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+  counter-reset: ciclo;
+}
+
+.pagina-progreso .ciclo-rutina li {
+  position: relative;
+  min-height: 8rem;
+  padding: 2.8rem 0.8rem 0.8rem;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #d9c58d;
+  border-radius: 0.55rem;
+  counter-increment: ciclo;
+}
+
+.pagina-progreso .ciclo-rutina li::before {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.7rem;
+  display: grid;
+  width: 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  color: #173452;
+  background: #f0daa4;
+  border: 1px solid #cba75a;
+  border-radius: 50%;
+  content: counter(ciclo);
+  font-weight: 700;
+}
+
+.pagina-progreso .ciclo-rutina li:not(:last-child)::after {
+  position: absolute;
+  z-index: 1;
+  top: 0.9rem;
+  right: -0.8rem;
+  color: #8b6b2e;
+  content: "›";
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.pagina-progreso .ciclo-rutina li:last-child::after {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.25rem;
+  color: rgba(139, 107, 46, 0.65);
+  content: "↺";
+  font-size: 1.4rem;
+}
+
+@media (max-width: 700px) {
+  .pagina-progreso #dos-progresos + .paneles-progreso {
+    grid-template-columns: 1fr;
+  }
+
+  .pagina-progreso .panel-pista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagina-progreso .panel-pista .imagen-guia-seccion {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .pagina-progreso .ciclo-rutina ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pagina-progreso .ciclo-rutina li::after {
+    display: none;
+  }
+}
+
+.pagina-progreso > article > aside.ciclo-rutina {
+  position: relative;
+  overflow: hidden;
+}
+
+.pagina-progreso .ciclo-rutina .imagen-decorativa {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  float: none;
+  width: 5rem;
+  height: 4.5rem;
+  margin: 0;
+}
+
+.pagina-progreso .ciclo-rutina h2 {
+  padding-right: 4.5rem;
+}
