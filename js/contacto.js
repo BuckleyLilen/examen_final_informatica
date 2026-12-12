@@ -103,31 +103,47 @@ formularioContacto.addEventListener("submit", function (evento) {
     primerCampoInvalido.focus();
   } else {
     mensajeError.textContent = "";
+    const claveAcceso = formularioContacto.querySelector('input[name="access_key"]').value;
+    if (claveAcceso === "REEMPLAZAR_CON_TU_CLAVE_DE_WEB3FORMS") {
+      mensajeError.textContent = "Falta configurar la clave de envío del formulario.";
+      return;
+    }
+
     const botonEnviar = formularioContacto.querySelector('button[type="submit"]');
     botonEnviar.disabled = true;
     botonEnviar.textContent = "Enviando...";
+    const controladorEnvio = new AbortController();
+    const limiteDeEspera = setTimeout(function () {
+      controladorEnvio.abort();
+    }, 20000);
 
-    fetch("https://formsubmit.co/ajax/buckleylilen4@gmail.com", {
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json"
       },
-      body: JSON.stringify(Object.fromEntries(new FormData(formularioContacto)))
+      body: JSON.stringify(Object.fromEntries(new FormData(formularioContacto))),
+      signal: controladorEnvio.signal
     })
       .then((respuesta) => respuesta.json())
       .then((resultado) => {
-        if (resultado.success === "true" || resultado.success === true) {
+        if (resultado.success === true) {
           mensajeError.textContent = "¡Listo! Tu pregunta fue enviada.";
           formularioContacto.reset();
         } else {
-          mensajeError.textContent = resultado.message || "No se pudo enviar. Revisá si activaste el formulario desde el correo de FormSubmit.";
+          mensajeError.textContent = resultado.message || "No se pudo enviar. Revisá la configuración del formulario.";
         }
       })
-      .catch(() => {
-        mensajeError.textContent = "No se pudo conectar para enviar. Revisá tu conexión e intentá de nuevo.";
+      .catch((error) => {
+        if (error.name === "AbortError") {
+          mensajeError.textContent = "El servicio tardó demasiado en responder. Revisá tu correo antes de volver a enviar para evitar duplicar la consulta.";
+        } else {
+          mensajeError.textContent = "No se pudo conectar para enviar. Revisá tu conexión e intentá de nuevo.";
+        }
       })
       .finally(() => {
+        clearTimeout(limiteDeEspera);
         botonEnviar.disabled = false;
         botonEnviar.textContent = "Enviar pregunta";
       });
