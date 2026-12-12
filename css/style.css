@@ -501,3 +501,133 @@ body > header nav .tiene-submenu > .contenedor-opcion > a::after {
     display: block;
   }
 }
+/* Opciones de navegación en texto, separadas por líneas */
+body > header nav > ul > li {
+  padding-left: 0.65rem;
+  border-left: 1px solid #8ca9c5;
+}
+
+body > header nav > ul > li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+body > header nav > ul > li > a,
+body > header nav .contenedor-opcion > a {
+  padding: 0.45rem 0.65rem;
+  color: #1e4d79;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  text-decoration: none;
+}
+
+body > header nav > ul > li > a:hover,
+body > header nav .contenedor-opcion > a:hover,
+body > header nav > ul > li > a[aria-current="page"],
+body > header nav .contenedor-opcion > a[aria-current="location"] {
+  color: #8b6b2e;
+  background: transparent;
+  border: 0;
+}
+
+body > header nav > ul > li > a[aria-current="page"],
+body > header nav .contenedor-opcion > a[aria-current="location"] {
+  text-decoration: underline;
+  text-decoration-color: #cba75a;
+  text-underline-offset: 0.3rem;
+}
+
+body > header nav .submenu {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #c7d9eb;
+}
+
+body > header nav .submenu li {
+  border-bottom: 1px solid #d8e5f1;
+}
+
+body > header nav .submenu li:last-child {
+  border-bottom: 0;
+}
+
+body > header nav .submenu a,
+body > header nav .submenu a[aria-current="page"] {
+  padding: 0.65rem 0.35rem;
+  color: #1e4d79;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  text-decoration: none;
+}
+
+body > header nav .submenu a:hover,
+body > header nav .submenu a[aria-current="page"] {
+  color: #8b6b2e;
+  background: transparent;
+}
+
+@media (max-width: 700px) {
+  body > header nav > ul > li {
+    padding: 0.25rem 0;
+    border-left: 0;
+    border-bottom: 1px solid #a9bfd5;
+  }
+
+  body > header nav > ul > li:first-child {
+    padding-left: 0.65rem;
+  }
+
+  body > header nav > ul > li:last-child {
+    border-bottom: 0;
+  }
+
+  body > header nav > ul > li > a,
+  body > header nav .contenedor-opcion > a {
+    padding: 0.55rem 0.65rem;
+  }
+
+  body > header nav .boton-submenu,
+  body > header nav .boton-submenu:hover {
+    width: auto;
+    padding: 0.35rem 0.65rem;
+    color: #1e4d79;
+    background: transparent;
+    border: 0;
+  }
+
+  body > header nav .submenu {
+    padding: 0.25rem 0.65rem;
+    background: transparent;
+    border: 0;
+  }
+
+  body > header nav .submenu li {
+    padding: 0.1rem 0;
+    border-bottom: 1px solid #d8e5f1;
+  }
+}
+/* Destacar el nombre del sitio en el encabezado */
+body > header > a,
+body > header h1 {
+  color: #173452;
+  font-family: "Marcellus", serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid #cba75a;
+  padding-bottom: 0.2rem;
+}
+
+@media (max-width: 700px) {
+  body > header > a,
+  body > header h1 {
+    font-size: 1.4rem;
+  }
+}
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 0.25rem 0.8rem rgba(23, 52, 82, 0.12);
+}
