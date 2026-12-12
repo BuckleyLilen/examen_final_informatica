@@ -46,9 +46,32 @@
 
       <section aria-labelledby="catalogo">
         <h2 id="catalogo">Consultá datos de personajes</h2>
-        <p>El catálogo de esta página se alimentará con datos básicos de personajes: nombre, elemento, arma y otros campos disponibles. La información se mostrará acá cuando conectemos la consulta.</p>
+        <p>Ingresá el identificador del personaje en minúsculas; si tiene más de una palabra, separalas con guiones. Por ejemplo: <strong>raiden-shogun</strong>.</p>
+        <form id="formulario-personaje">
+          <div>
+            <label for="nombre-busqueda">Identificador del personaje</label>
+            <input type="search" id="nombre-busqueda" name="personaje" pattern="[A-Za-z0-9-]+" title="Usá letras, números y guiones" required>
+          </div>
+          <button type="submit">Buscar personaje</button>
+        </form>
+
+        <p id="estado-api" role="status" aria-live="polite">La búsqueda consulta datos públicos de personajes.</p>
+
+        <article id="tarjeta-personaje" aria-live="polite" hidden>
+          <h3 id="nombre-personaje"></h3>
+          <dl>
+            <dt>Elemento</dt>
+            <dd id="elemento-personaje"></dd>
+            <dt>Arma</dt>
+            <dd id="arma-personaje"></dd>
+            <dt>Nación</dt>
+            <dd id="nacion-personaje"></dd>
+            <dt>Rareza</dt>
+            <dd id="rareza-personaje"></dd>
+          </dl>
+        </article>
+
         <p>La fuente elegida es <a href="https://github.com/genshindev/api" target="_blank" rel="noopener noreferrer">genshin.dev API</a>, un proyecto comunitario no oficial. Su servicio entrega datos estáticos del juego y no consulta tu cuenta. Algunos campos pueden no estar traducidos al español.</p>
-        <p>Si la API no responde o no encuentra un personaje, la página mostrará un mensaje para que puedas volver a intentar la consulta.</p>
       </section>
 
       <aside>
@@ -67,5 +90,6 @@
     <a href="../contacto.html">Contacto</a>
     <a href="../creditos.html">Créditos</a>
   </footer>
+  <script src="../js/personajes.js"></script>
 </body>
 </html>
