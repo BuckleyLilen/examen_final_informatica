@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desafío elemental | Teyvat desde cero</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html">Teyvat desde cero</a>
+
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="../empezar/antes-de-jugar.html">Empezar</a></li>
+        <li><a href="../explorar/moverse-por-teyvat.html">Explorar</a></li>
+        <li><a href="../combate/elementos-y-reacciones.html">Combate</a></li>
+        <li><a href="desafio-elemental.html" aria-current="page">Practicar</a></li>
+        <li><a href="../contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <nav aria-label="Ruta de navegación">
+      <a href="../index.html">Inicio</a> / <span>Practicar</span> / <span>Desafío elemental</span>
+    </nav>
+
+    <article>
+      <header>
+        <h1>Desafío elemental</h1>
+        <p>¿Podés reconocer qué ocurre cuando se combinan dos elementos? Usá lo que aprendiste y probá una pregunta a la vez.</p>
+      </header>
+
+      <section aria-labelledby="reglas">
+        <h2 id="reglas">Cómo jugar</h2>
+        <ol>
+          <li>Leé la combinación de elementos.</li>
+          <li>Elegí la reacción que te parezca correcta.</li>
+          <li>Revisá la respuesta y seguí con la próxima combinación.</li>
+        </ol>
+        <p>El desafío es para practicar, no para medir cuánto sabés. Podés volver a <a href="../combate/elementos-y-reacciones.html">la guía de elementos y reacciones</a> cuando quieras.</p>
+      </section>
+
+      <section aria-labelledby="pregunta">
+        <h2 id="pregunta">¿Qué reacción se produce?</h2>
+        <p id="combinacion-elemental"><strong>Hydro + Cryo</strong></p>
+
+        <div id="opciones-reaccion">
+          <button type="button" class="opcion-reaccion">Congelación</button>
+          <button type="button" class="opcion-reaccion">Vaporización</button>
+          <button type="button" class="opcion-reaccion">Florecimiento</button>
+        </div>
+
+        <p id="mensaje-respuesta" aria-live="polite"></p>
+        <p>Puntaje: <span id="puntaje">0</span></p>
+        <button type="button" id="siguiente-pregunta" disabled>Siguiente pregunta</button>
+      </section>
+
+      <aside>
+        <h2>Una pista</h2>
+        <p>Hydro y Cryo pueden dejar a un enemigo inmóvil por un tiempo.</p>
+      </aside>
+
+      <nav aria-label="Continuar con la guía">
+        <a href="../combate/personajes.html">Volver: Personajes</a>
+        <a href="../index.html">Volver al inicio</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <a href="../contacto.html">Contacto</a>
+    <a href="../creditos.html">Créditos</a>
+  </footer>
+</body>
+</html>
