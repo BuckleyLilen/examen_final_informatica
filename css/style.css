@@ -233,6 +233,14 @@ main > article > section {
   font-size: 0.9rem;
 }
 
+.pagina-guia .paimon-ayudante {
+  float: right;
+  width: 7rem;
+  max-height: 10rem;
+  object-fit: contain;
+  margin: 0 0 0.75rem 1rem;
+}
+
 .pagina-guia > article > nav[aria-label="Continuar con la guía"] {
   gap: 0.6rem;
   margin-top: 1.5rem;
@@ -424,11 +432,30 @@ section[aria-labelledby="elementos"] li {
 }
 
 section[aria-labelledby="elementos"] li article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   height: 100%;
   padding: 1rem;
+  text-align: center;
   background-color: rgba(243, 249, 255, 0.95);
   border: 1px solid #d5e4f2;
   border-radius: 0.7rem;
+}
+
+section[aria-labelledby="elementos"] .icono-elemento {
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 0.35rem;
+  object-fit: contain;
+}
+
+section[aria-labelledby="elementos"] li article h3 {
+  margin: 0.25rem 0;
+}
+
+section[aria-labelledby="elementos"] li article button {
+  margin-top: auto;
 }
 
 button {
