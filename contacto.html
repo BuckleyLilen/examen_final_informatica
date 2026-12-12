@@ -25,22 +25,24 @@
     <section>
       <h2>¿Tenés dudas sobre el juego?</h2>
       <p>Dejanos tu pregunta sobre Genshin Impact y un correo para poder responderte.</p>
-      <form action="https://formsubmit.co/buckleylilen4@gmail.com" method="POST">
+      <form id="formulario-contacto" action="https://formsubmit.co/buckleylilen4@gmail.com" method="POST" novalidate>
         <input type="hidden" name="_subject" value="Pregunta sobre Genshin Impact">
 
         <div>
           <label for="nombre">Nombre</label>
-          <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+          <input type="text" id="nombre" name="nombre" autocomplete="name" aria-describedby="error-nombre" required>
+          <small id="error-nombre" aria-live="polite"></small>
         </div>
 
         <div>
           <label for="correo">Tu correo electrónico</label>
-          <input type="email" id="correo" name="email" autocomplete="email" required>
+          <input type="email" id="correo" name="email" autocomplete="email" aria-describedby="error-correo" required>
+          <small id="error-correo" aria-live="polite"></small>
         </div>
 
         <div>
           <label for="tema">Tema de la consulta</label>
-          <select id="tema" name="tema" required>
+          <select id="tema" name="tema" aria-describedby="error-tema" required>
             <option value="" selected disabled>Elegí un tema</option>
             <option value="inicio">Primeros pasos</option>
             <option value="exploracion">Exploración</option>
@@ -49,13 +51,16 @@
             <option value="progreso">Progreso y materiales</option>
             <option value="otro">Otro tema</option>
           </select>
+          <small id="error-tema" aria-live="polite"></small>
         </div>
 
         <div>
           <label for="pregunta">¿Cuál es tu pregunta?</label>
-          <textarea id="pregunta" name="pregunta" rows="8" required></textarea>
+          <textarea id="pregunta" name="pregunta" rows="8" aria-describedby="error-pregunta" required></textarea>
+          <small id="error-pregunta" aria-live="polite"></small>
         </div>
 
+        <p id="mensaje-error" role="alert" aria-live="assertive"></p>
         <button type="submit">Enviar pregunta</button>
       </form>
     </section>
@@ -65,5 +70,6 @@
     <a href="contacto.html">Contacto</a>
     <a href="creditos.html">Créditos</a>
   </footer>
+  <script src="js/contacto.js"></script>
 </body>
 </html>
