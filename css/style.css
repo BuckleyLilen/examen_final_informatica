@@ -106,14 +106,14 @@ main > article > section {
 }
 
 /* Estilo de las páginas de la guía para empezar */
-.pagina-empezar > article {
-  padding: clamp(1rem, 3vw, 2rem);
-  background-color: rgba(247, 250, 253, 0.95);
-  border-color: rgba(232, 205, 143, 0.75);
-  box-shadow: 0 0.8rem 2rem rgba(11, 34, 59, 0.16);
+.pagina-guia > article {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
-.pagina-empezar > article > header {
+.pagina-guia > article > header {
   margin: -0.25rem 0 1.5rem;
   padding: clamp(1.5rem, 4vw, 2.5rem);
   color: #f7f4ed;
@@ -122,20 +122,67 @@ main > article > section {
   border-radius: 0.9rem;
 }
 
-.pagina-empezar > article > header h1 {
+.pagina-guia > article > header h1 {
   margin-top: 0;
   color: #fffaf0;
   font-size: clamp(2rem, 4vw, 3rem);
 }
 
-.pagina-empezar > article > header p {
+.pagina-guia > article > header p {
   max-width: 48rem;
   margin-bottom: 0;
   color: #edf4fa;
   line-height: 1.7;
 }
 
-.pagina-empezar > article > section {
+.pagina-guia > article > header.encabezado-con-banner {
+  position: relative;
+  display: flex;
+  min-height: clamp(22rem, 42vw, 29rem);
+  align-items: flex-end;
+  overflow: hidden;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  background: #173452;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2.2rem rgba(11, 34, 59, 0.28);
+}
+
+.imagen-portada-guia {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.pagina-guia > article > header.encabezado-con-banner::after {
+  position: absolute;
+  inset: 30% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(13, 31, 52, 0.96));
+  content: "";
+}
+
+.texto-portada-guia {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: clamp(1.4rem, 4vw, 2.5rem);
+}
+
+.pagina-guia > article > header .etiqueta-portada-guia {
+  margin: 0 0 0.5rem;
+  color: #f0daa4;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+}
+
+.pagina-guia > article > header.encabezado-con-banner h1 {
+  margin: 0 0 0.5rem;
+}
+
+.pagina-guia > article > section {
   margin: 1rem 0;
   padding: clamp(1rem, 2.5vw, 1.5rem);
   background: rgba(236, 245, 252, 0.82);
@@ -144,18 +191,18 @@ main > article > section {
   border-radius: 0.65rem;
 }
 
-.pagina-empezar > article > section h2 {
+.pagina-guia > article > section h2 {
   margin-top: 0;
   color: #234b70;
 }
 
-.pagina-empezar dt {
+.pagina-guia dt {
   margin-top: 0.9rem;
   color: #234b70;
   font-weight: 700;
 }
 
-.pagina-empezar dd {
+.pagina-guia dd {
   margin-left: 0;
 }
 
@@ -168,26 +215,11 @@ main > article > section {
   box-shadow: 0 0.6rem 1.4rem rgba(11, 34, 59, 0.16);
 }
 
-.pagina-empezar > .imagen-guia img {
-  display: block;
-  width: 100%;
-  max-height: 23rem;
-  object-fit: cover;
-  object-position: center 43%;
-}
-
-.pagina-empezar > .imagen-guia figcaption {
-  padding: 0.65rem 1rem;
-  color: #234b70;
-  font-size: 0.9rem;
-  text-align: center;
-}
-
-.pagina-empezar .imagen-guia-seccion {
+.pagina-guia .imagen-guia-seccion {
   margin: 1rem 0;
 }
 
-.pagina-empezar .imagen-guia-seccion img {
+.pagina-guia .imagen-guia-seccion img {
   display: block;
   width: 100%;
   max-height: 22rem;
@@ -195,18 +227,18 @@ main > article > section {
   background: #eaf2f8;
 }
 
-.pagina-empezar .imagen-guia-seccion figcaption {
+.pagina-guia .imagen-guia-seccion figcaption {
   padding: 0.6rem 0.8rem;
   color: #234b70;
   font-size: 0.9rem;
 }
 
-.pagina-empezar > article > nav[aria-label="Continuar con la guía"] {
+.pagina-guia > article > nav[aria-label="Continuar con la guía"] {
   gap: 0.6rem;
   margin-top: 1.5rem;
 }
 
-.pagina-empezar > article > nav[aria-label="Continuar con la guía"] a {
+.pagina-guia > article > nav[aria-label="Continuar con la guía"] a {
   padding: 0.7rem 0.95rem;
   color: #fffaf0;
   background: #315f8c;
@@ -215,7 +247,7 @@ main > article > section {
   text-decoration: none;
 }
 
-.pagina-empezar > article > nav[aria-label="Continuar con la guía"] a:hover {
+.pagina-guia > article > nav[aria-label="Continuar con la guía"] a:hover {
   color: #fff;
   background: #204b76;
 }
