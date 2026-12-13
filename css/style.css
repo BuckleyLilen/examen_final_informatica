@@ -9,6 +9,11 @@
   box-sizing: border-box;
 }
 
+/* Usa fuentes optimizadas para móvil sin alterar la disposición de las imágenes. */
+picture.imagen-adaptable {
+  display: contents;
+}
+
 h1,
 h2,
 h3,
@@ -790,7 +795,7 @@ footer a {
     position: fixed;
     z-index: -1;
     inset: -6vh -8vw;
-    background-image: url("../img/fondo.jpeg");
+    background-image: url("../img/movil/fondo.webp");
     background-position: center;
     background-repeat: no-repeat;
     background-size: auto 125%;
@@ -3231,5 +3236,42 @@ h3 { font-size: 1.29rem; }
 @media (max-width: 700px) {
   .pagina-inicio > .musica-inicio {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Banners: mejora de contraste y lectura en pantallas móviles */
+@media (max-width: 850px) {
+  .pagina-guia > article > header.encabezado-con-banner::after {
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(13, 31, 52, 0.08) 0%,
+      rgba(13, 31, 52, 0.32) 24%,
+      rgba(13, 31, 52, 0.72) 44%,
+      rgba(13, 31, 52, 0.97) 68%,
+      rgba(13, 31, 52, 0.98) 100%
+    );
+  }
+
+  .pagina-guia > article > header.encabezado-con-banner .texto-portada-guia {
+    padding: 1rem 1.1rem 1.2rem;
+    background: transparent;
+    border-top: 0;
+  }
+
+  .pagina-guia > article > header .etiqueta-portada-guia {
+    margin-bottom: 0.4rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+  }
+
+  .pagina-guia > article > header.encabezado-con-banner h1 {
+    font-size: clamp(1.8rem, 7vw, 2.35rem);
+    line-height: 1.2;
+  }
+
+  .pagina-guia > article > header.encabezado-con-banner p {
+    font-size: 1rem;
+    line-height: 1.55;
   }
 }

@@ -26,23 +26,4 @@ opcionesInterfaz.forEach(function (opcion, indice) {
   opcion.addEventListener("click", function () {
     seleccionarOpcion(opcion, false);
   });
-
-  /*opcion.addEventListener("keydown", function (evento) {
-    let nuevoIndice = indice;
-
-    if (evento.key === "ArrowDown" || evento.key === "ArrowRight") {
-      nuevoIndice = (indice + 1) % opcionesInterfaz.length;
-    } else if (evento.key === "ArrowUp" || evento.key === "ArrowLeft") {
-      nuevoIndice = (indice - 1 + opcionesInterfaz.length) % opcionesInterfaz.length;
-    } else if (evento.key === "Home") {
-      nuevoIndice = 0;
-    } else if (evento.key === "End") {
-      nuevoIndice = opcionesInterfaz.length - 1;
-    } else {
-      return;
-    }
-
-    evento.preventDefault();
-    seleccionarOpcion(opcionesInterfaz[nuevoIndice], true);
-  });*/
 }); 

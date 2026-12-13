@@ -33,7 +33,7 @@ function crearDiapositiva(boton, esActiva) {
   diapositiva.className = "carousel-item";
   if (esActiva) diapositiva.classList.add("active");
   const imagen = document.createElement("img");
-  imagen.src = imagenOriginal.src;
+  imagen.src = imagenOriginal.currentSrc || imagenOriginal.src;
   imagen.alt = imagenOriginal.alt;
   imagen.className = "imagen-carrusel-teyvat";
   diapositiva.appendChild(imagen);
