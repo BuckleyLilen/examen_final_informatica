@@ -3060,7 +3060,7 @@ section[aria-labelledby="interfaz"] .detalle-interfaz p:last-child {
   background: transparent;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 760px) {
   .pagina-creditos > article > .datos-trabajo {
     grid-template-columns: minmax(0, 1fr);
     min-width: 0;
